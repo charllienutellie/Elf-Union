@@ -37,6 +37,7 @@ class Commitment:
     all_day: bool = False
     status: Literal["accepted", "tentative"] = "accepted"
     source: str = "seed"
+    title: str = ""
 
 
 @dataclass(frozen=True)
@@ -87,3 +88,11 @@ class Decision(BaseModel):
     pip_line: str
     reply_text: str
     reason: str
+
+
+class DayReview(BaseModel):
+    """Private advice for tomorrow. Only game.py owns the score and label."""
+
+    verdict_line: str
+    tip: str
+    chosen_move_id: str | None

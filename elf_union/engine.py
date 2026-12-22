@@ -112,18 +112,19 @@ def find_slots(duration_minutes: int, location_type: LocationType, invite_start:
     require_aware(now, "now")
     local_now = now.astimezone(TZ)
     accepted = _accepted_timed(commitments)
-    blocked_days = {event.start.astimezone(TZ).date() for event in commitments if event.all_day and event.status == "accepted"}
+    all_day = [event for event in commitments if event.all_day and event.status == "accepted"]
     preferred = {"morning": 10, "afternoon": 14, "evening": 19}
     best: dict[tuple[date, str], tuple[int, datetime]] = {}
     for day_offset in range(7):
         day = local_now.date() + timedelta(days=day_offset)
-        if day in blocked_days:
-            continue
         for minute in range(8 * 60, 21 * 60 + 1, 30):
             start = datetime.combine(day, time(minute // 60, minute % 60), TZ)
             if start <= local_now:
                 continue
             end = start + timedelta(minutes=duration_minutes)
+            # Calendar end dates are exclusive. Check the full interval, even across midnight.
+            if any(overlaps(start, end, event.start, event.end, 0) for event in all_day):
+                continue
             blocked = False
             for event in accepted:
                 gap = settings.commute_minutes if "offsite" in (location_type, event.location_type) else 0

@@ -19,6 +19,7 @@ Pipeline: understand → confirm → engine → decide → validate → draft re
 9. Code computes every score, coin and XP amount. The app never writes to Google Calendar, and the iCal URL is never logged, printed or displayed after saving.
 
 ## How to work
+- Container checks: `docker build -t elf-union .` then `docker run --rm elf-union` runs the offline tests. For the Workshop, run `docker run --rm -p 127.0.0.1:8000:8000 -e ELF_DEMO_NOW=2027-01-14T16:00:00+08:00 elf-union uvicorn elf_union.web:app --host 0.0.0.0`. The container defaults to fixtures and a disposable database. Rebuild after code edits.
 - Inspect existing code before changing it. Make the smallest change that does the job.
 - Run `pytest -q` after every change. Never leave tests failing. Add a regression test for every bug you fix.
 - Do not change engine logic without first writing a failing test that shows the bug.
