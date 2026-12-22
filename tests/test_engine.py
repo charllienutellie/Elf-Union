@@ -8,6 +8,23 @@ from elf_union.engine import evaluate_invite, find_slots, format_minutes, night_
 from elf_union.models import Commitment, UserSettings
 
 
+@pytest.mark.parametrize("day, expected", [(17, 495), (18, 600)])
+def test_early_finish_uses_usual_bedtime(
+    seed_commitments: list[Commitment], settings: UserSettings, day: int, expected: int
+) -> None:
+    """Sunday lunch and Monday lecture leave the evening free."""
+    minutes, lines = sleep_for_night(datetime(2027, 1, day, tzinfo=TZ).date(), seed_commitments, settings)
+    assert minutes == expected
+    assert lines[0] == "Bedtime: nothing in the evening, usual bedtime 23:00"
+
+
+def test_bedtime_at_six_is_not_replaced(settings: UserSettings, demo_now: datetime) -> None:
+    """The cutoff is strict and includes travel and wind-down."""
+    event = Commitment("work", "work", demo_now, demo_now.replace(minute=30), "offsite")
+    _, lines = sleep_for_night(demo_now.date(), [event], settings)
+    assert lines[0].endswith("= 18:00")
+
+
 def test_demo_night_and_supper(seed_commitments, settings):
     """The Thursday demo night and late supper match the published arithmetic."""
     night = datetime(2027, 1, 14).date()
