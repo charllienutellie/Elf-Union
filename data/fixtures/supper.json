@@ -1,0 +1,13 @@
+{
+  "invite": {
+    "category": "supper", "start": "2027-01-14T22:30:00+08:00", "end": "2027-01-15T00:30:00+08:00",
+    "duration_minutes_guess": 120, "location_label": "Prata Wala", "location_type": "offsite",
+    "formality": "casual", "compulsory": "no", "confidence": 0.96, "missing": [],
+    "summary_for_confirm": "Prata supper - Thu 14 Jan - 10:30pm to 12:30am"
+  },
+  "decision": {
+    "action": "decline_counter", "slot_id": "S1", "question": null, "question_options": [], "tone": "friend",
+    "pip_line": "Pip says supper would cut tonight from 8h 15m to 4h 45m. Saturday 7pm is safe.",
+    "reply_text": "Can't do tonight, but keen for supper Saturday at 7?", "reason": "The invite would put sleep below your floor."
+  }
+}

@@ -5,4 +5,5 @@ __pycache__/
 *.pyc
 data/*.db
 .pytest_cache/
+.pytest-tmp/
 .DS_Store

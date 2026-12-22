@@ -1,0 +1,13 @@
+{
+  "invite": {
+    "category": "lunch", "start": "2027-01-15T12:00:00+08:00", "end": "2027-01-15T13:00:00+08:00",
+    "duration_minutes_guess": 60, "location_label": "the usual mala place", "location_type": "offsite",
+    "formality": "casual", "compulsory": "no", "confidence": 0.94, "missing": [],
+    "summary_for_confirm": "Mala lunch - Fri 15 Jan - 12:00 to 1:00pm"
+  },
+  "decision": {
+    "action": "accept", "slot_id": null, "question": null, "question_options": [], "tone": "friend",
+    "pip_line": "This lunch fits your week. Go, enjoy!", "reply_text": "Yup, see you for lunch on Friday!",
+    "reason": "The event keeps the following night's sleep above your floor."
+  }
+}

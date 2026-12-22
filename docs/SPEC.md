@@ -106,7 +106,7 @@ An event belongs to the night of date D if it **starts** between 06:00 on D and 
 bedtime(D) = end of the latest timed commitment of night D
              + travel_home(that commitment) + wind_down
              (if night D has no timed commitments: usual_bedtime on D)
-wake(D)    = start of the earliest timed commitment starting between 04:00 and 12:00 on D+1
+wake(D)    = start of the earliest timed commitment starting between 04:00 and 12:00 inclusive on D+1
              − travel_to(that commitment) − prep
              (if none: wake_free_day on D+1)
 sleep(D)   = max(0, wake(D) − bedtime(D))
@@ -133,7 +133,9 @@ sleep(D)   = max(0, wake(D) − bedtime(D))
 - Same duration as the invite.
 - Candidate starts every 30 minutes from 08:00 to 21:00, over the next 7 days, strictly after `now`.
 - Reject a candidate if it overlaps a timed commitment (with the user's commute as a gap for off-campus events), falls on an all-day-blocked day, or makes that night's sleep fall below the floor.
-- Spread results: at most one slot per day per part of day (morning 08–12, afternoon 12–17, evening 17–21), earliest first, up to `n`.
+- For each day and part of day (morning 08:00–11:59 starts, afternoon 12:00–16:59, evening 17:00–21:00), keep the valid candidate closest to a preferred time (morning 10:00, afternoon 14:00, evening 19:00; ties go to the earlier start). Sort the kept slots so slots in the same part of day as the invite come first (an invite starting at 17:00 or later, or before 06:00, counts as evening), then by start time. Return the first `n` and number them S1, S2, ... in that order.
+- Also reject a candidate if it makes the previous night's sleep fall below the floor (a morning slot can move the wake time).
+- The required gap between a candidate and a commitment is `commute_minutes` if either has location type `offsite`, otherwise 0.
 - Return an empty list when nothing fits.
 - Tentative slots (offered but not accepted) are never treated as commitments. A slot becomes a commitment only when the user accepts it.
 

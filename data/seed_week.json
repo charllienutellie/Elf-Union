@@ -1,0 +1,18 @@
+{
+  "settings": {"floor_minutes": 420, "commute_minutes": 60, "wake_free_day": "09:00"},
+  "commitments": [
+    {"id":"seed-mon-lecture","category":"lecture","start":"2027-01-11T09:00:00+08:00","end":"2027-01-11T11:00:00+08:00","location_type":"campus","status":"accepted"},
+    {"id":"seed-mon-cca","category":"cca","start":"2027-01-11T19:00:00+08:00","end":"2027-01-11T21:00:00+08:00","location_type":"campus","status":"accepted"},
+    {"id":"seed-tue-lecture","category":"lecture","start":"2027-01-12T10:00:00+08:00","end":"2027-01-12T12:00:00+08:00","location_type":"campus","status":"accepted"},
+    {"id":"seed-tue-project","category":"project","start":"2027-01-12T14:00:00+08:00","end":"2027-01-12T17:00:00+08:00","location_type":"campus","status":"accepted"},
+    {"id":"seed-wed-lecture","category":"lecture","start":"2027-01-13T09:00:00+08:00","end":"2027-01-13T12:00:00+08:00","location_type":"campus","status":"accepted"},
+    {"id":"seed-wed-study","category":"study","start":"2027-01-13T19:00:00+08:00","end":"2027-01-13T22:00:00+08:00","location_type":"home","status":"accepted"},
+    {"id":"seed-thu-tutorial","category":"tutorial","start":"2027-01-14T10:00:00+08:00","end":"2027-01-14T12:00:00+08:00","location_type":"campus","status":"accepted"},
+    {"id":"seed-thu-cca","category":"cca","start":"2027-01-14T18:00:00+08:00","end":"2027-01-14T21:00:00+08:00","location_type":"campus","status":"accepted"},
+    {"id":"seed-fri-lecture","category":"lecture","start":"2027-01-15T08:30:00+08:00","end":"2027-01-15T10:30:00+08:00","location_type":"campus","status":"accepted"},
+    {"id":"seed-fri-work","category":"work","start":"2027-01-15T17:00:00+08:00","end":"2027-01-15T22:00:00+08:00","location_type":"offsite","status":"accepted"},
+    {"id":"seed-sat-work","category":"work","start":"2027-01-16T10:00:00+08:00","end":"2027-01-16T14:00:00+08:00","location_type":"offsite","status":"accepted"},
+    {"id":"seed-sun-family","category":"family","start":"2027-01-17T12:00:00+08:00","end":"2027-01-17T14:00:00+08:00","location_type":"offsite","status":"accepted"},
+    {"id":"seed-mon18-lecture","category":"lecture","start":"2027-01-18T09:00:00+08:00","end":"2027-01-18T11:00:00+08:00","location_type":"campus","status":"accepted"}
+  ]
+}

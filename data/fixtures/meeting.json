@@ -1,0 +1,14 @@
+{
+  "invite": {
+    "category": "meeting", "start": null, "end": null, "duration_minutes_guess": null,
+    "location_label": "", "location_type": "campus", "formality": "formal", "compulsory": "unknown",
+    "confidence": 0.61, "missing": ["time", "duration", "compulsory"],
+    "summary_for_confirm": "Meeting tomorrow; time and length not clear"
+  },
+  "decision": {
+    "action": "ask", "slot_id": null, "question": "What time is the meeting, and is it compulsory?",
+    "question_options": ["Morning", "Afternoon", "Evening"], "tone": "formal",
+    "pip_line": "I need the time and whether you must attend before checking.", "reply_text": "",
+    "reason": "The meeting time and compulsory status are uncertain."
+  }
+}
