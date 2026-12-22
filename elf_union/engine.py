@@ -42,7 +42,12 @@ def sleep_for_night(night: date, commitments: list[Commitment], settings: UserSe
         last = max(night_events, key=lambda event: event.end)
         travel = travel_minutes(last.location_type, settings)
         bedtime = last.end.astimezone(TZ) + timedelta(minutes=travel + settings.wind_down_minutes)
-        lines.append(f"Bedtime: {last.category} ends {_clock(last.end)} + {travel} min travel + {settings.wind_down_minutes} min wind-down = {_clock(bedtime)}")
+        # Compare full dates so an after-midnight finish still counts as a late night.
+        if bedtime < datetime.combine(night, time(18), TZ):
+            bedtime = datetime.combine(night, settings.usual_bedtime, TZ)
+            lines.append(f"Bedtime: nothing in the evening, usual bedtime {_clock(bedtime)}")
+        else:
+            lines.append(f"Bedtime: {last.category} ends {_clock(last.end)} + {travel} min travel + {settings.wind_down_minutes} min wind-down = {_clock(bedtime)}")
     else:
         bedtime = datetime.combine(night, settings.usual_bedtime, TZ)
         lines.append(f"Bedtime: usual bedtime {_clock(bedtime)} (no timed commitments that night)")
@@ -112,18 +117,19 @@ def find_slots(duration_minutes: int, location_type: LocationType, invite_start:
     require_aware(now, "now")
     local_now = now.astimezone(TZ)
     accepted = _accepted_timed(commitments)
-    blocked_days = {event.start.astimezone(TZ).date() for event in commitments if event.all_day and event.status == "accepted"}
+    all_day = [event for event in commitments if event.all_day and event.status == "accepted"]
     preferred = {"morning": 10, "afternoon": 14, "evening": 19}
     best: dict[tuple[date, str], tuple[int, datetime]] = {}
     for day_offset in range(7):
         day = local_now.date() + timedelta(days=day_offset)
-        if day in blocked_days:
-            continue
         for minute in range(8 * 60, 21 * 60 + 1, 30):
             start = datetime.combine(day, time(minute // 60, minute % 60), TZ)
             if start <= local_now:
                 continue
             end = start + timedelta(minutes=duration_minutes)
+            # Calendar end dates are exclusive. Check the full interval, even across midnight.
+            if any(overlaps(start, end, event.start, event.end, 0) for event in all_day):
+                continue
             blocked = False
             for event in accepted:
                 gap = settings.commute_minutes if "offsite" in (location_type, event.location_type) else 0

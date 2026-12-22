@@ -8,6 +8,24 @@ from zoneinfo import ZoneInfo
 from dotenv import load_dotenv
 
 TZ = ZoneInfo("Asia/Singapore")
+SGT = TZ
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def db_path() -> Path:
+    """Return the SQLite file shared with the pipeline."""
+    return Path(get_settings().db_path)
+
+
+def real_now() -> datetime:
+    """Use real Singapore time for the shop even during the demo."""
+    return datetime.now(TZ)
+
+
+def use_fixtures() -> bool:
+    """Fall back to saved responses without an API key."""
+    return get_settings().fixtures or not os.getenv("OPENAI_API_KEY")
+
 # The app can load public and secret configuration at runtime. Agent tooling
 # must not inspect the file itself; only this application code reads it.
 if Path(".env").is_file():
