@@ -178,3 +178,10 @@ def test_gcal_link_encodes_fields_and_uses_singapore_time() -> None:
         "dates": ["20270114T223000/20270115T003000"],
         "ctz": ["Asia/Singapore"], "details": ["Added by Elf Union"], "location": ["offsite"],
     }
+
+def test_export_with_bom_and_windows_lines() -> None:
+    """An exported calendar uploaded twice only adds the event once."""
+    data = calendar("UID:lesson\nDTSTART:20270115T090000\nDTEND:20270115T100000\nSUMMARY:Class")
+    exported = "\ufeff" + data.replace("\n", "\r\n")
+    assert calendar_sync.import_counts(exported, "student") == (1, 0)
+    assert calendar_sync.import_counts(exported, "student") == (0, 1)

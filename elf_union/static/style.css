@@ -328,3 +328,9 @@ h1,h2,.logo,.number,.stamp{font-family:"Segoe UI","Helvetica Neue",Arial,sans-se
 .sleep .line>span{color:#263a32;font-size:16px;font-weight:500}
 .focus-events .line{color:#263a32;font-size:17px;line-height:1.5}
 .focus-events .line time{font-size:15px;font-weight:700;color:#263a32}
+
+.import-link{margin:12px 0}
+.calendar-box{background:#def4e8;border:2px solid var(--pine);border-radius:24px;padding:20px;margin:20px 0;box-shadow:0 4px var(--pine)}
+.calendar-box input{display:block;width:100%;min-width:0;background:var(--paper);border:1px dashed var(--pine);border-radius:14px;padding:12px 8px;margin:8px 0;font-size:14px}
+.calendar-box input::file-selector-button{background:var(--sun);border:0;border-radius:12px;padding:10px;color:var(--pine);font-weight:bold;cursor:pointer}
+#feedback{font-weight:bold;margin:12px 0}
