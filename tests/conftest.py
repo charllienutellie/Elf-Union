@@ -40,3 +40,12 @@ def db_path() -> Path:
     folder.mkdir(parents=True)
     yield folder / "elf-test.db"
     shutil.rmtree(folder, ignore_errors=True)
+
+
+@pytest.fixture(autouse=True)
+def offline_test_environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Keep every test on fixtures and an isolated temporary database."""
+    monkeypatch.setenv("ELF_FIXTURES", "1")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    monkeypatch.setenv("ELF_DB_PATH", str(tmp_path / "test.db"))

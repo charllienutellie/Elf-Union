@@ -275,7 +275,8 @@ def check(body: dict[str, Payload]) -> Payload:
     if original:
         defaults.update(original.model_dump())
     invite = Invite.model_validate({**defaults, **data})
-    if invite.start:
+    if invite.start and (original is None or invite.start != original.start):
+        # Preserve an extraction's unknown-time flag until Pip asks the user to clarify it.
         invite.missing = [field for field in invite.missing if field not in ("date", "time")]
     if invite.end:
         invite.missing = [field for field in invite.missing if field != "duration"]
