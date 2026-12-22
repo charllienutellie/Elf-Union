@@ -300,3 +300,10 @@ main{background:radial-gradient(circle at 92% 5%,#ffe08b30 0 74px,transparent 75
 .weekday:nth-child(4n+3){background:linear-gradient(135deg,#fffaf4,#eee7ff)}
 .weekday:nth-child(4n){background:linear-gradient(135deg,#fffaf4,#e4f1ff)}
 .source-tag{background:#d9f2df}
+.weekday .week-events{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.weekday .event-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 9px;border-radius:12px;background:#fff1cc;color:#465142;font:500 14px/1.3 "Fredoka","Trebuchet MS",sans-serif;letter-spacing:.005em;overflow-wrap:anywhere;white-space:normal}
+.weekday .event-chip:nth-child(4n+2){background:#e6ddff}
+.weekday .event-chip:nth-child(4n+3){background:#dff0ff}
+.weekday .event-chip:nth-child(4n){background:#ffdeda}
+.weekday .event-chip.free-chip{background:#d9f2df;color:#315a42}
+.weekday .event-chip .source-tag{font:700 10px/1.2 "Nunito","Trebuchet MS",sans-serif}
