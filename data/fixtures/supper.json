@@ -7,7 +7,7 @@
   },
   "decision": {
     "action": "decline_counter", "slot_id": "S1", "question": null, "question_options": [], "tone": "friend",
-    "pip_line": "Pip says supper would cut tonight from 8h 15m to 4h 45m. Saturday 7pm is safe.",
-    "reply_text": "Can't do tonight, but keen for supper Saturday at 7?", "reason": "The invite would put sleep below your floor."
+    "pip_line": "This one puts you over capacity.",
+    "reply_text": "Can't do tonight, but keen for supper Sat 16 Jan, 7pm?", "reason": "The invite would put sleep below your floor."
   }
 }

@@ -29,7 +29,7 @@ def use_fixtures() -> bool:
 # The app can load public and secret configuration at runtime. Agent tooling
 # must not inspect the file itself; only this application code reads it.
 if Path(".env").is_file():
-    load_dotenv(dotenv_path=Path(".env"))
+    load_dotenv(dotenv_path=Path(".env"), override=False)
 
 
 @dataclass(frozen=True)

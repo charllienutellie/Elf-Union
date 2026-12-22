@@ -31,6 +31,8 @@ def main() -> None:
         print("FIXTURE MODE: saved AI responses")
     print("\nCONFIRM\n" + invite.summary_for_confirm)
     print("\nPIP\n" + result.decision.pip_line)
+    if result.decision.action == "ask" and result.decision.question:
+        print("\nQUESTION\n" + result.decision.question)
     if result.decision.action == "decline_counter" and result.decision.slot_id:
         chosen = next(slot for slot in result.slots if slot.id == result.decision.slot_id)
         hour = chosen.start.strftime("%I").lstrip("0")
