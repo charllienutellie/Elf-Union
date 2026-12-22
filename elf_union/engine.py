@@ -42,7 +42,12 @@ def sleep_for_night(night: date, commitments: list[Commitment], settings: UserSe
         last = max(night_events, key=lambda event: event.end)
         travel = travel_minutes(last.location_type, settings)
         bedtime = last.end.astimezone(TZ) + timedelta(minutes=travel + settings.wind_down_minutes)
-        lines.append(f"Bedtime: {last.category} ends {_clock(last.end)} + {travel} min travel + {settings.wind_down_minutes} min wind-down = {_clock(bedtime)}")
+        # Compare full dates so an after-midnight finish still counts as a late night.
+        if bedtime < datetime.combine(night, time(18), TZ):
+            bedtime = datetime.combine(night, settings.usual_bedtime, TZ)
+            lines.append(f"Bedtime: nothing in the evening, usual bedtime {_clock(bedtime)}")
+        else:
+            lines.append(f"Bedtime: {last.category} ends {_clock(last.end)} + {travel} min travel + {settings.wind_down_minutes} min wind-down = {_clock(bedtime)}")
     else:
         bedtime = datetime.combine(night, settings.usual_bedtime, TZ)
         lines.append(f"Bedtime: usual bedtime {_clock(bedtime)} (no timed commitments that night)")
