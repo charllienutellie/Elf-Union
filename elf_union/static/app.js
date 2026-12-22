@@ -61,13 +61,13 @@ function home(){
 function dailyCard(data){if(!data)return '';const mark={ok:'&#x2705;',bad:'&#x274c;',warn:'&#x26a0;&#xfe0f;'};return `<section class="wrap daily"><h2>Tomorrow&#8217;s check &middot; ${esc(data.day_label)}</h2><b>${esc(data.score)} &middot; ${esc(data.label)}</b>${data.lines.map(line=>`<div class="line">${mark[line.mark]||'&#x26a0;&#xfe0f;'} ${esc(line.text)}</div>`).join('')}<p><b>Pip&#8217;s tip:</b> ${esc(data.tip)}</p></section>`}
 function tile(i,action,sub){
  const art=i.slot==='background'?img(i.art?.still):i.slot==='companion'?pet(i.id):pet(user.pet,{[i.slot]:i.id,color:user.color})
- return btn(action,art+esc(nameOf(i.id))+'<small>'+esc(sub)+'</small>','tile')
+ return btn(action,art+esc(nameOf(i.id))+'<small>'+sub+'</small>','tile')
 }
 const grid=(list,fn)=>'<div class="tiles '+(list.length===3?'trio':'')+'">'+list.map(fn).join('')+'</div>'
 function selection(){const available=pets().filter(i=>user.owned.includes(i.id)&&i.price===0);return '<div class="pick"><small>01&nbsp;/&nbsp;YOUR COMPANION</small></div><h1>Who&#8217;s on your side?</h1><p>Pick a free starter. You can switch anytime.</p>'+grid(available,i=>tile(i,'choose:'+i.id,i.name.split(' the ')[1]||i.name))+'<p class="tip">Your companion can change anytime.</p>'}
 const owned=i=>Boolean(i&&user.owned.includes(i.id))
 const level=()=>user.level
-const price=i=>({owned:'Owned',equipped:'Equipped',claimable:'Claim free',need_coins:`Need ${i.coins_needed} more`,locked_level:`Level ${i.min_level}`,coming_soon:'Coming soon',buyable:coin+' '+i.price}[i.state]||i.state)
+const price=i=>({owned:'Owned',equipped:'Equipped',claimable:'Claim free',need_coins:`Need ${esc(i.coins_needed)} more`,locked_level:`Level ${esc(i.min_level)}`,coming_soon:'Coming soon',buyable:coin+' '+esc(i.price)}[i.state]||esc(i.state))
 function shop(){
  const views={'Christmas':i=>i.season==='christmas-2026'&&i.slot==='companion',Friends:i=>i.season==='always'&&i.slot==='companion'&&i.price>0,Outfits:i=>['neck','hat','body'].includes(i.slot),Rooms:i=>i.slot==='background'}
  const season=shopData?.seasons?.find(s=>s.id==='christmas-2026')
