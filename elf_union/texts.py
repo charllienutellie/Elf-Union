@@ -103,6 +103,19 @@ def slot_button(label: str) -> str:
     return f"🗓️ Use {escape(label)} · +10 🪙"
 
 
+BADGE_NAMES = {
+    "first-strike-averted": "First Strike Averted",
+    "nice-list": "Nice List",
+    "big-spender": "Big Spender",
+    "dressed-up": "Dressed Up",
+}
+
+
+def badge_name(badge_id: str) -> str:
+    """Return a readable label for a stored badge id."""
+    return BADGE_NAMES.get(badge_id, badge_id.replace("-", " ").title())
+
+
 def moved_message(label: str, night_name: str, sleep: str, total: int, level_up: int | None = None,
                   badge: str | None = None) -> str:
     """Format the result after accepting an engine-approved time."""
@@ -111,7 +124,7 @@ def moved_message(label: str, night_name: str, sleep: str, total: int, level_up:
     if level_up is not None:
         message += f"\n⭐ <b>Level {level_up} unlocked!</b>"
     if badge:
-        message += f"\n🏅 <b>{escape(badge.replace('-', ' ').title())}</b>"
+        message += f"\n🏅 <b>{escape(badge_name(badge))}</b>"
     return message
 
 
@@ -166,7 +179,7 @@ def error_card() -> str:
 
 def grievance_line() -> str:
     """Return Pip's private warning when an event would break the sleep floor."""
-    return "Pip says this one puts you over capacity."
+    return "This one puts you over capacity."
 
 
 def go_enjoy_line() -> str:

@@ -19,3 +19,5 @@ def test_supper_fixture_returns_expected_engine_numbers_and_counter_offer(monkey
     assert result.decision.action == "decline_counter"
     assert result.decision.slot_id == "S1"
     assert result.slots[0].start == datetime(2027, 1, 16, 19, tzinfo=TZ)
+    assert result.decision.pip_line == "This one puts you over capacity."
+    assert "Sat 16 Jan, 7pm" in result.decision.reply_text

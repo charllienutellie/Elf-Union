@@ -59,6 +59,15 @@ def test_correct_slot_date_and_time_are_kept(monkeypatch, tmp_path):
     assert result.decision.reply_text == reply
 
 
+def test_correct_24_hour_slot_time_is_kept(monkeypatch, tmp_path):
+    """The guard accepts a correct 24-hour time as well as the app's 12-hour label."""
+    pip_line = "Sat 16 Jan at 19:00 works and keeps you rested."
+    reply = "Can't make tonight, but Sat 16 Jan at 19:00 works for me."
+    result = _run_supper(monkeypatch, tmp_path, _decision(pip_line, reply))
+    assert result.decision.pip_line == pip_line
+    assert result.decision.reply_text == reply
+
+
 def test_text_without_dates_or_times_is_kept(monkeypatch, tmp_path):
     """Date-free model wording does not trigger replacement."""
     pip_line = "That's too tight tonight. Want me to suggest another time?"
@@ -74,7 +83,7 @@ def test_wrong_date_without_a_slot_uses_fallbacks(monkeypatch, tmp_path):
                    pip_line="Let's do Sunday 18 Jan at 7pm.", reply_text="I'm free Sunday 18 Jan at 7pm.",
                    reason="The original time is over capacity.")
     result = _run_supper(monkeypatch, tmp_path, bad)
-    assert result.decision.pip_line == "Pip says this one puts you over capacity."
+    assert result.decision.pip_line == "This one puts you over capacity."
     assert result.decision.reply_text == "Thanks for asking! I can't make it this time, but hope you have fun."
 
 

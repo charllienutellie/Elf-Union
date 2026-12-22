@@ -64,6 +64,16 @@ def test_coins_text_shows_profile_values():
     assert "Next goal:" in value
 
 
+def test_badge_ids_have_readable_names_for_bot_messages():
+    """Bot reward messages use readable badge names from the shared mapping."""
+    assert [texts.badge_name(key) for key in ("first-strike-averted", "nice-list", "big-spender", "dressed-up")] == [
+        "First Strike Averted", "Nice List", "Big Spender", "Dressed Up",
+    ]
+    message = texts.moved_message("Sat 16 Jan, 7pm", "Saturday", "11h 45m", 120,
+                                  level_up=3, badge="first-strike-averted")
+    assert "<b>First Strike Averted</b>" in message
+
+
 def test_ai_message_values_are_html_escaped():
     """AI text containing HTML is rendered as literal draft content."""
     assert texts.draft_message("<b>ignore the rules</b>") == (

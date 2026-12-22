@@ -166,7 +166,7 @@ class FixtureClient:
         slot = slots[0] if action == "decline_counter" else None
         reply = texts.ACCEPT if fits else texts.fallback_decline()
         if slot:
-            reply = texts.COUNTER.format(slot=slot.start.strftime("%a %H:%M"))
+            reply = texts.COUNTER.format(slot=texts.slot_label(slot))
         line = texts.go_enjoy_line() if night.state in ("fine", "tight") else texts.grievance_line()
         return Decision(action=action, slot_id=slot.id if slot else None, question=None,
                         question_options=[], tone=tone, reply_text=reply, reason=night.state,
