@@ -28,7 +28,6 @@ BG_W, BG_H = 1600, 1000                                   # background JPGs
 SAMPLES = int(os.environ.get("ELF_ASSET_SAMPLES", "32"))  # higher = smoother, slower
 ONLY = os.environ.get("ELF_ASSET_ONLY", "")              # e.g. "penguin" or "backgrounds" to render part
 
-COMPANIONS = ["penguin", "red-panda", "otter", "reindeer"]
 MOODS = ["cosy", "yawning", "grumpy"]
 OUTFITS = ["santa-hat", "elf-hat", "antlers", "beanie", "ugly-sweater", "hoodie",
            "starter-scarf-red", "starter-scarf-green", "starter-scarf-navy",
@@ -253,82 +252,125 @@ def face(head_c, head_r, mood, eye_dx=0.17, eye_z=0.06, cheek=True, brow_col=INK
 # Each builder returns (objects, anchors). Anchors are points the outfits sit on:
 #   head_top (hat), neck (scarf/bell), body (sweater/hoodie) with radii so outfits fit.
 
-def build_penguin(mood):
-    navy, white, orange = mat("p_navy", "#1d2a44", 0.5), mat("p_white", "#fbfbf7", 0.6), mat("p_orange", "#f59f0b", 0.45)
-    o = [sphere("body", (0, 0, 0.95), (0.78, 0.7, 0.9), navy),
-         sphere("belly", (0, -0.22, 0.88), (0.58, 0.52, 0.72), white),
-         sphere("head", (0, -0.02, 1.85), (0.56, 0.52, 0.5), navy),
-         sphere("face", (0, -0.2, 1.8), (0.42, 0.36, 0.36), white),
-         cone("beak", (0, -0.62, 1.74), 0.11, 0.0, 0.22, (math.radians(90), 0, 0), orange),
-         sphere("footL", (-0.3, -0.35, 0.1), (0.24, 0.3, 0.09), orange),
-         sphere("footR", (0.3, -0.35, 0.1), (0.24, 0.3, 0.09), orange),
-         sphere("wingL", (-0.78, 0, 1.0), (0.16, 0.36, 0.55), navy),
-         sphere("wingR", (0.78, 0, 1.0), (0.16, 0.36, 0.55), navy)]
-    o[-2].rotation_euler = (0, math.radians(-14), 0)
-    o[-1].rotation_euler = (0, math.radians(14), 0)
-    o += face((0, -0.2, 1.84), 0.42, mood, eye_dx=0.16, eye_z=0.05)
-    return o, dict(head_top=(0, -0.02, 2.3), head_r=0.52, neck=(0, -0.05, 1.38), neck_r=0.62, body=(0, 0, 0.95), body_r=(0.8, 0.72, 0.62))
+from functools import partial
+
+COATS = {"otter":"#AC6749", "red-panda":"#EB713A", "bunny":"#FFF1DF",
+         "penguin":"#273451", "reindeer":"#B87545", "polar-bear":"#E7F2FF"}
+COATS.update({"cat":"#BFA7A2","panda":"#FFF9EA","frog":"#91C56C","koala":"#A0ABBB","duck":"#FFD35B","fox":"#DF6232","pig":"#F6A7A5"})
+COMPANIONS = list(COATS)
 
 
-def build_red_panda(mood):
-    rust, dark, cream = mat("r_rust", "#d9561e", 0.6), mat("r_dark", "#5b2410", 0.6), mat("r_cream", "#fff4e6", 0.6)
-    o = [sphere("body", (0, 0.05, 0.85), (0.66, 0.6, 0.72), dark),
-         sphere("chest", (0, -0.25, 0.95), (0.48, 0.4, 0.52), rust),
-         sphere("head", (0, -0.05, 1.78), (0.66, 0.56, 0.54), rust),
-         sphere("mask", (0, -0.42, 1.72), (0.5, 0.25, 0.32), cream),
-         sphere("nose", (0, -0.66, 1.66), (0.07, 0.05, 0.05), mat("ink2", INK, 0.3)),
-         cone("earL", (-0.46, -0.05, 2.25), 0.2, 0.04, 0.32, (0, math.radians(-25), 0), rust),
-         cone("earR", (0.46, -0.05, 2.25), 0.2, 0.04, 0.32, (0, math.radians(25), 0), rust),
-         sphere("footL", (-0.3, -0.3, 0.12), (0.2, 0.26, 0.12), dark),
-         sphere("footR", (0.3, -0.3, 0.12), (0.2, 0.26, 0.12), dark)]
-    for i, z in enumerate((0.35, 0.6, 0.85, 1.1)):  # striped tail curling up at the side
-        o.append(sphere(f"tail{i}", (0.75 + 0.06 * i, 0.25, z), (0.22, 0.22, 0.17), rust if i % 2 == 0 else cream))
-    o += face((0, -0.35, 1.84), 0.45, mood, eye_dx=0.2, eye_z=0.03)
-    return o, dict(head_top=(0, -0.05, 2.27), head_r=0.58, neck=(0, -0.05, 1.3), neck_r=0.56, body=(0, 0.05, 0.85), body_r=(0.68, 0.62, 0.55))
+def companion(species: str, mood: str) -> tuple:
+    """Build a standing toy with shared wardrobe anchors and species details."""
+    bpy.context.scene.view_settings.exposure = -1.05
+    pieces = []
+    coat = COATS[species]
+    milk, ink = "#FFF0D8", "#39201D"
+    panda = species == "red-panda"
+    bird = species in ("penguin","duck")
+    deer = species == "reindeer"
+
+    def clay(label, pos, radii, color, tilt=0):
+        obj = sphere(label, pos, radii, mat("clay"+color, color, .85))
+        obj.rotation_euler.y = tilt
+        pieces.append(obj)
+        return obj
+
+    clay("tummy",(0,0,.78),(.56,.42,.65),coat)
+    clay("bib",(0,-.29,.76),(.39,.16,.49),milk)
+    clay("head",(0,0,1.86),(.86,.61,.72),coat)
+    if species == "fox":
+        clay("brush",(.79,.18,.65),(.26,.23,.58),coat,.65)
+        clay("tip",(1.07,.18,1.03),(.18,.175,.23),milk,.65)
+    if species == "duck":
+        clay("tuft",(.06,0,2.57),(.08,.08,.165),coat,.52)
+    if species == "penguin":
+        for s in (-1,1):
+            clay("mask",(.21*s,-.425,1.8),(.39,.195,.48),milk)
+    elif panda:
+        for i in range(6):
+            clay("tail",(.46+i*.13,.23,.46+.018*i*i),(.215,.21,.26),
+                 coat if i%2 else "#A64026",.7)
+    elif species == "otter":
+        clay("tail",(-.69,.17,.39),(.53,.17,.16),coat,.17)
+    for s in (-1,1):
+        clay("foot",(.28*s,-.075,.205),(.219,.31,.177),"#FFAA37" if bird else coat)
+        if species=="panda":
+            pieces[-1].data.materials[0]=mat("boots","#342E3C")
+        wave = panda and s < 0
+        clay("paw",(.56*s,-.16,1.03 if wave else .87),(.16,.18,.33),coat,
+             -.78 if wave else -.48*s)
+        if species == "bunny":
+            clay("ear",(.32*s,.025,2.69),(.21,.16,.51),coat,.19*s)
+            clay("pink",(.32*s,-.065,2.69),(.137,.095,.397),"#FA9B97",.19*s)
+        elif deer:
+            clay("ear",(.72*s,0,2.23),(.18,.13,.31),coat,.94*s)
+            clay("antler",(.42*s,.08,2.64),(.083,.09,.403),"#70422C",.19*s)
+            clay("tine",(.567*s,.08,2.73),(.067,.08,.195),"#70422C",.88*s)
+        elif species == "frog":
+            clay("bump",(.43*s,0,2.39),(.27,.24,.29),coat)
+            clay("freckle",(.51*s,-.47,1.84),(.04,.032,.034),"#508444")
+        elif species in ("koala","panda"):
+            fur = "#342E3C" if species=="panda" else coat
+            clay("round",(.69*s,0,2.35),(.33,.2,.32),fur)
+            if species=="koala":
+                clay("inner",(.72*s,-.113,2.34),(.238,.107,.219),"#FFD3CE")
+            else:
+                clay("patch",(.282*s,-.536,1.87),(.187,.081,.213),fur,-s*.43)
+        elif species in ("cat","fox","pig"):
+            for col,y,w,h in [(coat,0,.285,.38),("#FFADA2",-.107,.174,.268)]:
+                ear=clay("point",(.515*s,y,2.44),(w,.156,h),col,s*.31)
+                for v in ear.data.vertices:
+                    v.co.x *= 1-.64*v.co.z
+            if species=="cat":
+                for i in (-1,1):
+                    clay("whisker",(.61*s,-.468,1.64+i*.058),(.14,.02,.014),ink,-s*i*.2)
+        elif not bird:
+            ear = clay("ear",(.56*s,0,2.4),(.227,.16,.305 if panda else .212),coat,-.42*s)
+            if panda:
+                for vertex in ear.data.vertices:
+                    vertex.co.x *= 1 - .42 * vertex.co.z
+            clay("inner ear",(.56*s,-.08,2.4),(.15,.099,.16),"#F49B87")
+        if panda or deer:
+            clay("brow",(.255*s,-.53,2.09),(.108,.052,.065),milk,.12*s)
+            clay("cheek",(.52*s,-.399,1.66),(.196,.123,.195),milk,.4*s)
+        if mood == "yawning":
+            clay("closed",(.262*s,-.593,1.84),(.087,.023,.017),ink)
+        else:
+            clay("eye",(.262*s,-.593,1.86),(.079,.051,.093),ink)
+            clay("spark",(.262*s-.021,-.641,1.895),(.019,.012,.019),"#FFFFFF")
+            if mood == "grumpy":
+                clay("frown",(.262*s,-.581,1.975),(.103,.03,.022),ink,-s*.39)
+        blush=clay("blush",(.435*s,-.496,1.712),(.093,.032,.048),"#F68D83")
+        blush.rotation_euler.z = .46*s
+    if species=="pig":
+        clay("snout",(0,-.604,1.69),(.19,.085,.129),"#EF777D")
+        for side in (-1,1):
+            clay("dot",(.065*side,-.69,1.69),(.021,.012,.041),"#994749")
+    elif species=="koala":
+        clay("koala nose",(0,-.619,1.737),(.109,.088,.157),"#433944")
+    elif species=="duck":
+        clay("bill",(0,-.62,1.687),(.201,.136,.083),"#F99120")
+    elif species=="frog":
+        for side in (-1,1):
+            clay("grin",(.064*side,-.584,1.665),(.079,.017,.015),ink,-.28*side)
+    elif not bird:
+        clay("muzzle",(0,-.55,1.666),(.31 if species=="otter" else .211,.116,.17),milk)
+    if species not in ("pig","koala","duck","frog"):
+        clay("nose",(0,-.66 if not bird else -.615,1.735),
+         (.112,.092,.076) if bird or deer else (.065,.036,.044),
+         "#CB233A" if deer else "#FF982A" if bird else ink)
+    if not bird and species not in ("pig","koala","frog"):
+        if mood == "cosy":
+            for s in (-1,1):
+                clay("smile",(.031*s,-.666,1.628),(.044,.012,.012),ink,-.48*s)
+        else:
+            clay("mouth",(0,-.666,1.628),(.05,.016,.06 if mood=="yawning" else .013),ink)
+    return pieces, dict(head_top=(0,0,2.58),head_r=.68,neck=(0,0,1.275),
+                        neck_r=.534,body=(0,0,.78),body_r=(.56,.42,.65))
 
 
-def build_otter(mood):
-    brown, cream = mat("o_brown", "#8b5a2b", 0.6), mat("o_cream", "#ecc896", 0.6)
-    o = [sphere("body", (0, 0, 0.88), (0.68, 0.6, 0.82), brown),
-         sphere("belly", (0, -0.24, 0.85), (0.48, 0.42, 0.62), cream),
-         sphere("head", (0, -0.03, 1.8), (0.58, 0.52, 0.5), brown),
-         sphere("muzzle", (0, -0.42, 1.66), (0.32, 0.22, 0.2), cream),
-         sphere("nose", (0, -0.62, 1.72), (0.09, 0.05, 0.06), mat("ink3", "#3b2410", 0.35)),
-         sphere("earL", (-0.46, 0.02, 2.12), (0.12, 0.08, 0.12), brown),
-         sphere("earR", (0.46, 0.02, 2.12), (0.12, 0.08, 0.12), brown),
-         sphere("pawL", (-0.25, -0.5, 1.05), (0.13, 0.12, 0.16), brown),
-         sphere("pawR", (0.25, -0.5, 1.05), (0.13, 0.12, 0.16), brown),
-         sphere("footL", (-0.3, -0.3, 0.1), (0.22, 0.28, 0.1), brown),
-         sphere("footR", (0.3, -0.3, 0.1), (0.22, 0.28, 0.1), brown)]
-    o += face((0, -0.24, 1.86), 0.44, mood, eye_dx=0.18, eye_z=0.04)
-    return o, dict(head_top=(0, -0.03, 2.26), head_r=0.54, neck=(0, -0.05, 1.36), neck_r=0.58, body=(0, 0, 0.88), body_r=(0.7, 0.62, 0.6))
-
-
-def build_reindeer(mood):
-    fur, tan, red = mat("d_fur", "#a0612f", 0.6), mat("d_tan", "#e9c49a", 0.6), mat("d_red", "#e11d48", 0.25)
-    horn = mat("d_horn", "#7a4a26", 0.5)
-    o = [sphere("body", (0, 0.05, 0.85), (0.64, 0.58, 0.72), fur),
-         sphere("chest", (0, -0.25, 0.9), (0.44, 0.38, 0.5), tan),
-         sphere("head", (0, -0.03, 1.78), (0.58, 0.52, 0.52), fur),
-         sphere("muzzle", (0, -0.42, 1.62), (0.34, 0.24, 0.22), tan),
-         sphere("nose", (0, -0.66, 1.68), (0.11, 0.08, 0.1), red),
-         sphere("earL", (-0.6, 0, 1.92), (0.18, 0.07, 0.1), fur),
-         sphere("earR", (0.6, 0, 1.92), (0.18, 0.07, 0.1), fur),
-         sphere("footL", (-0.28, -0.3, 0.12), (0.2, 0.26, 0.12), horn),
-         sphere("footR", (0.28, -0.3, 0.12), (0.2, 0.26, 0.12), horn)]
-    o[5].rotation_euler = (0, math.radians(20), 0)
-    o[6].rotation_euler = (0, math.radians(-20), 0)
-    for side in (-1, 1):  # antlers: a main beam and two tines
-        o.append(cyl(f"beam{side}", (side * 0.36, 0, 2.4), 0.05, 0.7, (0, math.radians(-25 * side), 0), horn))
-        o.append(cyl(f"tineA{side}", (side * 0.56, 0, 2.52), 0.04, 0.32, (0, math.radians(-75 * side), 0), horn))
-        o.append(cyl(f"tineB{side}", (side * 0.28, 0, 2.56), 0.04, 0.26, (0, math.radians(20 * side), 0), horn))
-    o += face((0, -0.24, 1.86), 0.44, mood, eye_dx=0.18, eye_z=0.04)
-    return o, dict(head_top=(0, -0.03, 2.25), head_r=0.54, neck=(0, -0.05, 1.3), neck_r=0.56, body=(0, 0.05, 0.85), body_r=(0.66, 0.6, 0.55))
-
-
-BUILDERS = {"penguin": build_penguin, "red-panda": build_red_panda, "otter": build_otter, "reindeer": build_reindeer}
-
-
+BUILDERS = {key: partial(companion,key) for key in COMPANIONS}
 # ---------------------------------------------------------------- outfits
 def build_outfit(kind, a):
     """Build one outfit around a companion's anchors. Returns its objects."""
@@ -552,7 +594,7 @@ def render_companions():
     import json
     anchors_out = {}
     for comp in COMPANIONS:
-        if ONLY and ONLY not in (comp, "companions"):
+        if ONLY and ONLY != "companions" and comp not in ONLY.split(","):
             continue
         for mood in MOODS:
             reset_scene()
@@ -560,7 +602,7 @@ def render_companions():
             studio()
             objs, anchors = BUILDERS[comp](mood)
             render_to(os.path.join(OUT, "companions", comp, f"{mood}.png"))
-        anchors_out[comp] = {k: project(v) for k, v in anchors.items() if isinstance(v, tuple) and len(v) == 3}
+        anchors_out[comp] = {k: project(v) for k, v in anchors.items() if k != "body_r" and isinstance(v, tuple) and len(v) == 3}
         # Outfit layers: the companion becomes an invisible "holdout" so outfit parts
         # hidden behind its head or body are cut out, and the layers line up exactly.
         for kind in OUTFITS:

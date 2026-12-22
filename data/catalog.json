@@ -31,8 +31,8 @@
   ],
   "items": [
     {
-      "id": "penguin",
-      "name": "Penguin",
+      "id": "otter",
+      "name": "Ollie the Otter",
       "slot": "companion",
       "price": 0,
       "season": "always",
@@ -40,15 +40,15 @@
       "min_level": 1,
       "starter": true,
       "status": "available",
-      "description": "Calm and cosy. A free starter companion.",
+      "description": "Playful and chill. A free starter companion.",
       "art": {
-        "png": "assets/companions/penguin/cosy.png",
-        "svg": "penguin"
+        "png": "assets/companions/otter/cosy.png",
+        "svg": "otter"
       }
     },
     {
       "id": "red-panda",
-      "name": "Red panda",
+      "name": "Maple the Red Panda",
       "slot": "companion",
       "price": 0,
       "season": "always",
@@ -63,8 +63,8 @@
       }
     },
     {
-      "id": "otter",
-      "name": "Otter",
+      "id": "bunny",
+      "name": "Tofu the Bunny",
       "slot": "companion",
       "price": 0,
       "season": "always",
@@ -72,10 +72,26 @@
       "min_level": 1,
       "starter": true,
       "status": "available",
-      "description": "Playful and chill. A free starter companion.",
+      "description": "Calm and cosy. A free starter companion.",
       "art": {
-        "png": "assets/companions/otter/cosy.png",
-        "svg": "otter"
+        "png": "assets/companions/bunny/cosy.png",
+        "svg": "bunny"
+      }
+    },
+    {
+      "id": "penguin",
+      "name": "Pip the Penguin",
+      "slot": "companion",
+      "price": 100,
+      "season": "christmas-2026",
+      "limited": true,
+      "min_level": 1,
+      "starter": false,
+      "status": "available",
+      "description": "Christmas 2026 only. Yours forever once bought.",
+      "art": {
+        "png": "assets/companions/penguin/cosy.png",
+        "svg": "penguin"
       }
     },
     {
@@ -92,6 +108,22 @@
       "art": {
         "png": "assets/companions/reindeer/cosy.png",
         "svg": "reindeer"
+      }
+    },
+    {
+      "id": "polar-bear",
+      "name": "Polar the Polar Bear",
+      "slot": "companion",
+      "price": 180,
+      "season": "christmas-2026",
+      "limited": true,
+      "min_level": 1,
+      "starter": false,
+      "status": "available",
+      "description": "Christmas 2026 only. Yours forever once bought.",
+      "art": {
+        "png": "assets/companions/polar-bear/cosy.png",
+        "svg": "polar-bear"
       }
     },
     {
@@ -370,15 +402,127 @@
         "png": null,
         "svg": "golden-bell"
       }
+    },
+    {
+      "id": "cat",
+      "name": "Mochi the Cat",
+      "slot": "companion",
+      "price": 50,
+      "season": "always",
+      "limited": false,
+      "min_level": 1,
+      "starter": false,
+      "status": "available",
+      "description": "Year-round friend",
+      "art": {
+        "png": "assets/companions/cat/cosy.png",
+        "svg": "cat"
+      }
+    },
+    {
+      "id": "panda",
+      "name": "Bao the Panda",
+      "slot": "companion",
+      "price": 60,
+      "season": "always",
+      "limited": false,
+      "min_level": 1,
+      "starter": false,
+      "status": "available",
+      "description": "Year-round friend",
+      "art": {
+        "png": "assets/companions/panda/cosy.png",
+        "svg": "panda"
+      }
+    },
+    {
+      "id": "frog",
+      "name": "Matcha the Frog",
+      "slot": "companion",
+      "price": 70,
+      "season": "always",
+      "limited": false,
+      "min_level": 1,
+      "starter": false,
+      "status": "available",
+      "description": "Year-round friend",
+      "art": {
+        "png": "assets/companions/frog/cosy.png",
+        "svg": "frog"
+      }
+    },
+    {
+      "id": "koala",
+      "name": "Koko the Koala",
+      "slot": "companion",
+      "price": 80,
+      "season": "always",
+      "limited": false,
+      "min_level": 1,
+      "starter": false,
+      "status": "available",
+      "description": "Year-round friend",
+      "art": {
+        "png": "assets/companions/koala/cosy.png",
+        "svg": "koala"
+      }
+    },
+    {
+      "id": "duck",
+      "name": "Butter the Duck",
+      "slot": "companion",
+      "price": 55,
+      "season": "always",
+      "limited": false,
+      "min_level": 1,
+      "starter": false,
+      "status": "available",
+      "description": "Year-round friend",
+      "art": {
+        "png": "assets/companions/duck/cosy.png",
+        "svg": "duck"
+      }
+    },
+    {
+      "id": "fox",
+      "name": "Fynn the Fox",
+      "slot": "companion",
+      "price": 90,
+      "season": "always",
+      "limited": false,
+      "min_level": 1,
+      "starter": false,
+      "status": "available",
+      "description": "Year-round friend",
+      "art": {
+        "png": "assets/companions/fox/cosy.png",
+        "svg": "fox"
+      }
+    },
+    {
+      "id": "pig",
+      "name": "Peach the Piglet",
+      "slot": "companion",
+      "price": 65,
+      "season": "always",
+      "limited": false,
+      "min_level": 1,
+      "starter": false,
+      "status": "available",
+      "description": "Year-round friend",
+      "art": {
+        "png": "assets/companions/pig/cosy.png",
+        "svg": "pig"
+      }
     }
   ],
   "demo_profile": {
-    "companion": "penguin",
+    "companion": "otter",
     "coins": 110,
     "xp": 70,
     "streak": 2,
     "owned": [
-      "penguin",
+      "bunny",
       "red-panda",
       "otter",
       "cosy-room",
@@ -387,7 +531,7 @@
       "santa-hat"
     ],
     "equipped": {
-      "companion": "penguin",
+      "companion": "otter",
       "background": "winter-workshop",
       "hat": "santa-hat",
       "body": null,
