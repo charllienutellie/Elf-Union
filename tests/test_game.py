@@ -46,7 +46,7 @@ def test_demo_purchase() -> None:
     assert bought.profile.coins == 0
     assert bought.profile.xp == 80
     assert bought.badge == "big-spender"
-    assert bought.profile.companion == "penguin"
+    assert bought.profile.companion == "otter"
     assert game.shop_action(bought.profile, "equip", "reindeer", JANUARY).profile.companion == "reindeer"
     with pytest.raises(ValueError, match="^already_owned$"):
         game.shop_action(bought.profile, "buy", "reindeer", CHRISTMAS)
@@ -121,7 +121,8 @@ def test_shop_states_and_art() -> None:
     assert seasons["lny-2027"]["status"] == "coming_soon"
     items = {item["id"]: item for item in shop["items"]}
     assert items["santa-hat"]["state"] == "equipped"
-    assert items["penguin"]["state"] == "owned"
+    assert items["otter"]["state"] == "equipped"
+    assert items["penguin"]["state"] == "buyable"
     assert items["hoodie"]["state"] == "buyable"
     assert items["reindeer"]["state"] == "need_coins"
     assert items["reindeer"]["coins_needed"] == 10
