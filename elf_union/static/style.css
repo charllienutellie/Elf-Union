@@ -67,3 +67,193 @@ input,textarea{padding:16px;border:1px solid #17382845;background:white;border-r
 .trio .tile:last-child small{align-self:start;font-size:15px}
 .tabs{gap:4px}.tabs button{padding:5px 9px}
 }
+
+/* Christmas room theme. Append after the original layout rules. */
+:root{--pine:#30452d;--paper:#fff7ee;--red:#f7b19a;--sky:#d5e6fc;--sun:#ffe3ac;--mint:#d9ead0;--pink:#fce1df;--lift:0 4px 12px #8443231c,0 1px 2px #784b3421}
+body{background:#d9e1fc;font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif}
+main{background:linear-gradient(#fffafa,#fff2e5 64%,#fff8f1);box-shadow:0 0 38px #46589523}
+.logo,h1,h2,.number{font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif;font-weight:900;letter-spacing:-.045em}
+.logo{transform:none;font-size:28px}
+.logo span{color:#42623b}
+.logo:before{content:'';display:inline-block;width:39px;height:30px;vertical-align:middle;background:url(assets/outfits/elf-hat/otter.png) center 4%/185% auto no-repeat}
+.balance,.hero button,.secondary,.tabs button,.bubble{background:#fff9f1;box-shadow:var(--lift);border:1px solid #fff}
+.balance{padding:6px 14px;font-size:17px}
+.coin{background:linear-gradient(145deg,#ffdf6a,#f89e20);color:#fff2b2;border-color:#eba331}
+.primary,.primary.red,.tabs .sel,.days .sel{background:linear-gradient(155deg,#477346,#274c2a);color:#fffaf0;box-shadow:inset 0 1px 3px #ffffff52,0 4px 8px #67443221}
+.primary{font-size:17px;font-weight:800;letter-spacing:.01em}
+.days{margin:4px 16px 9px}
+.days button{padding:4px 0}
+.hero,.home .hero{height:clamp(260px,43dvh,458px);border-radius:0;background:url(assets/backgrounds/christmas-room.png) center 79%/cover no-repeat}
+.scene{display:none}
+.hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#fff9f6,transparent 12%,transparent 90%,#fff2e5)}
+.hero .pet,.home .hero .pet{width:min(71%,32dvh,328px);bottom:12%;filter:drop-shadow(0 6px 3px #57280e38)}
+.hero .bubble{top:10%;left:50%;padding:8px 12px;transform:none;font-size:14px}
+.bubble:before{content:'';position:absolute;left:18px;bottom:-8px;border:6px solid transparent;border-top:6px solid #fff9f1;transform:rotate(20deg)}
+.hero button{bottom:12%;z-index:1;color:#744931}
+.sleep{padding:13px 20px 0;position:relative}
+.sleep .row{align-items:center;padding:0 10px}
+.sleep .number{font-size:32px}
+.sleep progress{width:calc(100% - 20px);margin:7px 10px 10px;background:#f0dcc8;accent-color:#efa132}
+progress::-webkit-progress-bar{background:#f0dcc8}
+progress::-webkit-progress-value{background:linear-gradient(#ffc95a,#f59e20)}
+.sleep .line{padding:7px 10px;border:0;color:#7c5942;font-size:14px}
+.sleep .primary{margin:6px 0}
+.sleep svg{color:#d58b11;fill:#ffcf5c}
+nav{bottom:0;padding:10px 14px max(10px,env(safe-area-inset-bottom));width:min(100%,520px);background:#fffaf4f7;border-radius:28px 28px 0 0;box-shadow:0 -4px 20px #64402314}
+nav button{color:#855f49;font-size:12px}
+nav .on{background:#e4ecd9;color:#2d562c}
+nav .add{margin:0;flex-basis:45px;height:45px;padding:0;border:0;background:#fce7c7;color:#734424}
+nav .add svg{width:24px;height:24px}
+.tile,.tile:nth-child(n){background:#ffe1d9;box-shadow:var(--lift);border:2px solid #fff9f4}
+.tile:nth-child(3n+2){background:#ffebcc}
+.tile:nth-child(3n){background:#e2ebd7}
+.tile img{border-radius:20px}
+.banner,.intro{background:linear-gradient(150deg,#23523b,#517456);color:#fff7e7}
+.intro .primary{color:#284b2e;background:#fff5e2}
+.wrap>.hero{margin:10px -22px 0}
+.wrap>.hero+.tabs{position:relative;background:var(--paper);padding:16px 12px 4px;margin:-15px -22px 12px;border-radius:28px 28px 0 0;justify-content:center}
+.wrap>.hero+.tabs button{flex:1;padding:6px 3px;font-size:13px}
+@media(min-width:800px){.home .hero,.wrap>.hero{border-radius:28px}.wrap>.hero{max-width:480px;margin:14px auto}.home .hero .pet{width:min(72%,320px)}}
+@media(max-height:700px){.hero .pet{width:205px}.hero .bubble{top:6%}}
+/* Keep the workshop thumbnail and the scene in sync. */
+.tile img[src$="/winter-workshop.jpg"]{content:url(assets/backgrounds/christmas-room.png)}
+.wrap>.hero+.tabs+.tiles .tile:has(img[src*="/backgrounds/"]){order:2}
+nav{background:#fffaf4;isolation:isolate}
+nav button{position:relative;z-index:1}
+@media(max-width:799px){.sleep{margin:0 12px 12px;background:#fffbf6;border-radius:24px;padding:16px 13px 9px;box-shadow:var(--lift)}}
+/* Soft winter finish. Keep all controls and real account values. */
+:root{--pine:#33442b;--paper:#fff7f0;--lift:0 4px 9px #a067432e,inset 0 1px 2px #fffd}
+body,.logo,h1,h2,.number,.stamp{font-family:ui-rounded,"Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif}
+body{font-weight:500;text-rendering:optimizeLegibility}
+h1,h2,.logo,.number,.primary,button,.bubble{font-weight:750;letter-spacing:-.025em;-webkit-text-stroke:.32px;text-shadow:0 1px 1px #fff5}
+h1,h2,.logo,.number{letter-spacing:-.035em;font-weight:800}
+main{background:linear-gradient(170deg,#fff9f6,#f4e4df 35%,#f9e6d8 66%,#fff7ee)}
+header{padding:19px 20px 9px}
+.logo,.logo span{color:#304029;font-size:26px}
+.logo:before{width:44px;height:36px;background-size:225%;background-position:50% 2%}
+.balance{font-size:19px;min-height:39px;background:linear-gradient(#fffcf7,#ffefe6);padding:5px 14px}
+.coin{border:0;background:none;color:#ffbf24;font:26px/21px "Segoe UI Symbol";text-shadow:0 2px 0 #cb7317,0 3px 4px #f5bc78;-webkit-text-stroke:1px #e6901c;margin-right:4px}
+.hero,.home .hero{height:clamp(315px,51dvh,535px);background-size:100% 100%;background-position:center}
+.hero:after{background:linear-gradient(#f9ece9 0%,transparent 14%,transparent 87%,#f9e6d8 100%)}
+.hero .pet,.home .hero .pet{bottom:10%;width:min(84%,39dvh,385px)}
+.hero .bubble{top:10%;left:auto;right:9%;max-width:47%;font-size:18px;line-height:1.15;border-radius:32px;padding:13px 19px;background:linear-gradient(155deg,#fffdf9,#fff2e7);box-shadow:0 4px 9px #864c2c33}
+.bubble:before{left:26%;bottom:-12px;border-width:9px;border-top-color:#fff5e9}
+.home .sleep{background:transparent;box-shadow:none;position:relative;z-index:1;margin:-12px 12px 0;padding:0 6px}
+.sleep .row{border-radius:24px;padding:15px 19px;background:linear-gradient(135deg,#fffdf9,#fff0e6);box-shadow:var(--lift);min-height:94px}
+.sleep .row>div{position:relative;padding-left:41px}
+.sleep .row small{font-size:15px;font-weight:700;color:#382f24}
+.sleep .row svg{position:absolute;left:-4px;top:11px;width:38px;height:38px;stroke-width:1.4;filter:drop-shadow(0 2px 1px #dab871)}
+.sleep .row>small{width:38%;padding:5px 0 24px 16px;border-left:1px solid #e6cfbe}
+.sleep progress{width:29%;margin:-37px 0 25px 65%;height:13px;box-shadow:inset 0 2px 3px #99582533}
+.sleep .number{font-size:28px;margin-top:3px}
+.sleep .line{font-weight:600;font-size:14px;text-align:center;padding:7px}
+.primary,.primary.red,.tabs .sel{border-radius:26px;box-shadow:inset 0 2px 3px #ffffff42,0 5px 9px #77462729;background:linear-gradient(115deg,#47734b,#305632);color:#fffbf6;font-size:19px;text-shadow:0 1px 2px #12291255;padding:14px}
+.sleep .primary:before{content:'✉';font:26px/1 'Segoe UI Symbol';margin-right:13px;vertical-align:-2px}
+nav{background:linear-gradient(#fffaf6,#fff0e5);padding:10px 14px max(12px,env(safe-area-inset-bottom));box-shadow:0 -6px 14px #7544320c}
+nav button{font-size:14px}nav svg{width:27px;height:27px;stroke-width:2.3}
+nav .on{background:linear-gradient(135deg,#eef2e5,#dde6cb)}
+nav .add{flex-basis:36px;height:36px;min-height:36px}
+.wrap>.hero+.tabs{padding:17px 13px 10px;gap:9px;margin-top:-24px;box-shadow:0 -8px 14px #8446230b}
+.wrap>.hero+.tabs button{font-size:15px;min-height:40px;border-radius:26px}
+.wrap>.hero~.tiles{grid-template-columns:repeat(3,1fr);gap:8px;margin:9px -8px}
+.wrap>.hero~.tiles .tile{font-size:14px;line-height:1.2;padding:4px 3px 10px;display:block;grid-column:auto;text-align:center}
+.wrap>.hero~.tiles small{font-size:12px;margin-top:4px}
+.wrap>.hero~.tiles .tile:has(img[src*="/backgrounds/"]){grid-column:span 1}
+@media(max-width:799px){
+main:has(.home){padding-bottom:100px}
+header:has(~.home){padding-bottom:2px}
+.days{margin:2px 21px 0}.days button{font-size:14px}
+.home .hero{height:clamp(264px,calc(100dvh - 425px),500px)}
+.wrap>.hero{height:clamp(265px,48dvh,466px)}
+}
+@media(max-width:360px){.sleep .row{padding:11px}.sleep .row small{font-size:13px}.sleep .row>small{padding-left:8px}.hero .bubble{font-size:15px}.wrap>.hero+.tabs button{font-size:13px}}
+@media(min-width:800px){.home .sleep{margin:auto}.hero,.home .hero{background-size:cover}}
+/* Rounder weight without double-stroking small labels. */
+body,button,.logo,h1,h2,.number,.bubble,.primary{font-family:ui-rounded,"Arial Rounded MT Bold","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;-webkit-text-stroke:0;font-weight:650;letter-spacing:-.015em}
+body{font-weight:450;letter-spacing:0}
+h1,h2,.logo,.number,.primary,.primary.red,.bubble{font-weight:700;letter-spacing:-.022em}
+.wrap>.hero~.tiles .tile .pet{overflow:hidden}
+.wrap>.hero~.tiles .tile .pet:has(img:nth-child(2)) img:first-child{visibility:hidden}
+.wrap>.hero~.tiles .tile .pet img[src*="/outfits/"]{transform:scale(1.55)}
+.wrap>.hero~.tiles .tile .pet img:is([src*="/santa-hat/"],[src*="/beanie/"],[src*="/elf-hat/"],[src*="/antlers/"]){transform:translateY(43%) scale(1.6)}
+.wrap>.hero~.tiles .tile .pet img:is([src*="/hoodie/"],[src*="/ugly-sweater/"]){transform:translateY(-28%) scale(1.6)}
+.hero{box-shadow:inset 0 12px 24px #fff7f329}
+.hero .bubble:before{border:0;width:18px;height:15px;bottom:-9px;left:26%;background:#fff5e9;border-radius:0 0 100% 0;transform:skew(-18deg)}
+@media(max-width:799px){.home .hero{height:clamp(264px,calc(100dvh - 395px),500px)}}
+.logo,.intro h1{text-transform:capitalize}
+button[data-do^="scarf:"]::first-letter{text-transform:uppercase}
+/* One atlas, with the same character at every size. */
+.pet:has(>img[src*="companions/otter/"]){--x:0%;--y:0%}
+.pet:has(>img[src*="companions/red-panda/"]){--x:33.333333333333336%;--y:0%}
+.pet:has(>img[src*="companions/bunny/"]){--x:66.66666666666667%;--y:0%}
+.pet:has(>img[src*="companions/penguin/"]){--x:100%;--y:0%}
+.pet:has(>img[src*="companions/reindeer/"]){--x:0%;--y:33.333333333333336%}
+.pet:has(>img[src*="companions/polar-bear/"]){--x:33.333333333333336%;--y:33.333333333333336%}
+.pet:has(>img[src*="companions/cat/"]){--x:66.66666666666667%;--y:33.333333333333336%}
+.pet:has(>img[src*="companions/panda/"]){--x:100%;--y:33.333333333333336%}
+.pet:has(>img[src*="companions/frog/"]){--x:0%;--y:66.66666666666667%}
+.pet:has(>img[src*="companions/koala/"]){--x:33.333333333333336%;--y:66.66666666666667%}
+.pet:has(>img[src*="companions/duck/"]){--x:66.66666666666667%;--y:66.66666666666667%}
+.pet:has(>img[src*="companions/fox/"]){--x:100%;--y:66.66666666666667%}
+.pet:has(>img[src*="companions/pig/"]){--x:0%;--y:100%}
+.pet:has(>img[src*="companions/otter/yawning."]){--x:33.333333333333336%;--y:100%}
+.pet:has(>img[src*="companions/otter/grumpy."]){--x:66.66666666666667%;--y:100%}
+.facing:has(+p+label) .pet:has(img[src*="otter/cosy"]){--x:100%;--y:100%}
+.pet:has(>img[src*="companions/"])::before{
+ content:"";position:absolute;inset:12% 10% 7%;background:url(assets/plush.png) var(--x) var(--y)/400% 400% no-repeat;
+ clip-path:inset(.55%);filter:drop-shadow(0 3px 3px #71402920)}
+.pet>img[src*="companions/"]{opacity:0}
+.wrap>.hero+.tabs+.tiles .pet:before{display:none}
+.pet img[src*="/outfits/"]{pointer-events:none}
+.pet img:is([src*="scarf"],[src*="golden-bell"]){transform:translateY(-6%) scale(1.16)}
+.pet img:is([src*="/santa-hat/"],[src*="/elf-hat/"],[src*="/antlers/"],[src*="/beanie/"]){transform:translateY(-.8%) scale(1.13)}
+.pet img:is([src*="/hoodie/"],[src*="/ugly-sweater/"]){transform:translateY(3%) scale(1.06)}
+.hero .pet,.home .hero .pet{width:min(74%,33dvh,328px);bottom:11%}
+.hero .bubble{top:5%;font-size:16px}
+.intro{background:radial-gradient(ellipse at 48% 44%,#fffbdb,#dddfb5 58%,#b6c697);color:var(--pine);position:relative;isolation:isolate;justify-content:center;padding:40px 25px}
+.intro:before{content:"";position:absolute;inset:auto 0 0;height:32%;z-index:-1;background:radial-gradient(ellipse 24% 58% at 0 52%,#fff2d6 99%,transparent),radial-gradient(ellipse 28% 50% at 99% 66%,#fff2d6 99%,transparent),linear-gradient(transparent 51%,#fff2d6 52%)}
+.intro h1{color:#243b20;font-size:clamp(40px,13vw,64px);transform:none}
+.intro h1:before{content:'';display:inline-block;width:1.3em;height:1.1em;background:url(assets/outfits/elf-hat/otter.png) center top/215% auto;vertical-align:middle}
+.intro .pet{width:min(123%,53dvh,465px);filter:drop-shadow(0 12px 9px #7f603237)}
+.intro .primary{color:#243b20;background:#fff7eb;box-shadow:0 6px 16px #8f482b38}
+.intro .pet:after{content:"✦";position:absolute;left:9%;top:22%;font-size:36px;color:#ffd05d;text-shadow:0 2px #df9633,240px 104px #ffc94f,220px -40px #ffda70}
+body,.logo,h1,h2,.number,button,.primary,.bubble,textarea,input,.stamp{font-family:ui-rounded,"Arial Rounded MT Bold","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+h1,h2,.logo,.number,.primary,.tile{font-weight:750;letter-spacing:-.025em}
+nav .add{min-width:44px;min-height:44px}
+.tile .pet{filter:drop-shadow(0 4px 3px #69371920)}
+.tile:nth-child(3n+1){background:linear-gradient(140deg,#eaf0d9,#d6dfc0)}
+.tile:nth-child(3n+2){background:linear-gradient(145deg,#fff0d7,#ffdfba)}
+.tile:nth-child(3n){background:linear-gradient(140deg,#ffdfd8,#f6c9c0)}
+.banner{background:radial-gradient(ellipse at top,#fff3d6,#fae0c9);color:#293f24;border-radius:0;padding:15px 10px 17px}
+.banner h1{transform:none;font-size:34px;margin:8px 0}
+.facing{background:radial-gradient(#fff9df,#ffe6c6);box-shadow:var(--lift)}
+.facing.strike{background:linear-gradient(#ffe6d9,#ffdbcf)}
+.facing .pet{width:min(250px,34dvh)}
+.post{background:linear-gradient(135deg,#f7eebf,#d9e5c4)}
+.focus{background:#e3ecd5;transform:none}
+#app:has(.pick) .tiles,.banner+.wrap:has([data-do="tab:Christmas"].sel) .tiles{display:flex;flex-direction:column}
+:is(#app:has(.pick),.banner+.wrap:has([data-do="tab:Christmas"].sel)) .tiles .tile{
+ display:grid;grid-template-columns:47% 53%;grid-template-rows:1fr 1fr;text-align:left;align-items:end;font-size:24px;padding:0 8px;line-height:1.35}
+:is(#app:has(.pick),.banner+.wrap:has([data-do="tab:Christmas"].sel)) .tiles .pet{grid-row:1/3;width:100%;max-width:150px;margin:0}
+:is(#app:has(.pick),.banner+.wrap:has([data-do="tab:Christmas"].sel)) .tiles small{align-self:start;font-size:16px;font-weight:650;padding-top:4px}
+.pick{padding-top:24px}
+@media(max-height:725px){.hero .pet,.home .hero .pet{width:min(63%,30dvh)}.hero .bubble{padding:8px 12px;font-size:14px}}
+/* Align the previous wardrobe layers with the plush silhouettes. */
+.pet{--neck-offset:0%;--hat-offset:4%;--neck-scale:1.02}
+.pet:has(img[src*="companions/reindeer/"]){--neck-offset:7%;--hat-offset:8%;--neck-scale:.95}
+.pet:has(img[src*="companions/penguin/"],img[src*="companions/koala/"],img[src*="companions/duck/"],img[src*="companions/frog/"]){--neck-offset:4%;--neck-scale:1.24}
+.pet:has(img[src*="companions/red-panda/"],img[src*="companions/cat/"],img[src*="companions/fox/"],img[src*="companions/pig/"],img[src*="companions/bunny/"]){--neck-offset:3%;--hat-offset:6%}
+.pet:has(img[src*="companions/otter/yawning"]){--neck-offset:2%}
+.pet img:is([src*="scarf"],[src*="golden-bell"]){transform:translateY(var(--neck-offset)) scale(var(--neck-scale))}
+.pet img:is([src*="/santa-hat/"],[src*="/elf-hat/"],[src*="/antlers/"],[src*="/beanie/"]){transform:translateY(var(--hat-offset)) scale(1.07)}
+.intro .pet:before{filter:none}
+.intro .pet:after{font-size:27px;text-shadow:0 2px #df9633,240px 104px #ffc94f}
+.intro .pet{max-width:100%}
+.banner+.wrap:has([data-do="tab:Christmas"].sel) .tiles .pet{max-width:126px}
+@media(max-width:799px){.home .hero{height:clamp(264px,calc(100dvh - 418px),500px)}}
+.intro:before{background:radial-gradient(ellipse 30% 75% at 0 89%,#fff2dc 99%,transparent),radial-gradient(ellipse 32% 72% at 100% 93%,#fff2dc 99%,transparent),radial-gradient(ellipse 51% 68% at 50% 100%,#fff2dc 99%,transparent)}
+.intro small{padding:5px 13px;background:#fff2dc;border-radius:22px}
+.pet:has(img[src*="companions/reindeer/"]){--neck-offset:9%}
+.pet:has(img[src*="companions/reindeer/"]) img[src*="scarf"]{transform:translate(2%,9%) rotate(5deg) scale(.98)}
+.pet:has(img[src$="/yawning.png"]):not(:has(img[src*="otter/"])):after{content:"z Z";position:absolute;top:4%;right:6%;font-size:21px;font-weight:800;color:#35466a;transform:rotate(-14deg);text-shadow:0 1px 3px white}
+@media(max-width:799px){.banner+.wrap:has([data-do="tab:Christmas"].sel) .tiles .pet{max-width:clamp(94px,13dvh,126px)}}
