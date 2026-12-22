@@ -62,6 +62,24 @@ def test_shift_with_compulsory_missing_still_asks(monkeypatch, tmp_path):
     assert "I can" not in result.decision.pip_line
 
 
+def test_lunch_duration_and_compulsory_missing_becomes_accept(monkeypatch, tmp_path):
+    """Assumed duration and social compulsory status do not block a lunch."""
+    result = _run(monkeypatch, tmp_path, "lunch",
+                  _decision("ask", "Should I check if this is compulsory?", question="Is it compulsory?"),
+                  {"missing": ["duration", "compulsory"]})
+    assert result.decision.action == "accept"
+    assert result.decision.reply_text == "Sure, sounds good to me!"
+
+
+def test_shift_duration_and_compulsory_missing_still_asks(monkeypatch, tmp_path):
+    """A shift still requires compulsory status even with assumed duration."""
+    result = _run(monkeypatch, tmp_path, "lunch",
+                  _decision("ask", "Should I check if this is compulsory?", question="Is it compulsory?"),
+                  {"category": "shift", "missing": ["duration", "compulsory"]})
+    assert result.decision.action == "ask"
+    assert result.decision.question == "Is it compulsory?"
+
+
 def test_meeting_missing_time_asks_and_hides_engine_sleep(monkeypatch, tmp_path):
     """A placeholder start cannot leak midnight-based sleep math in the explanation."""
     result = _run(monkeypatch, tmp_path, "meeting",

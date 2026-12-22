@@ -173,8 +173,10 @@ _FIRST_PERSON_REPLY = re.compile(
 
 
 def _ask_guard(result: PipelineResult, correlation_id: str) -> PipelineResult:
-    """Resolve unnecessary compulsory-only asks for non-school and non-work events."""
-    if result.decision.action != "ask" or set(result.invite.missing) != {"compulsory"}:
+    """Resolve non-school asks when only assumed duration or compulsory status is missing."""
+    missing = set(result.invite.missing)
+    if (result.decision.action != "ask" or not missing or
+            not missing <= {"compulsory", "duration"}):
         return result
     if result.invite.category.strip().lower() in _SCHOOL_WORK_CATEGORIES or result.night is None:
         return result
