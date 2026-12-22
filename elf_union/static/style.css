@@ -314,3 +314,10 @@ main{background:radial-gradient(circle at 92% 5%,#ffe08b30 0 74px,transparent 75
 .mark-bad{background:linear-gradient(145deg,#ffd5d6,#ff9d9d);color:#a83f50}
 .mark-warn{background:linear-gradient(145deg,#ffe8ad,#ffc966);color:#8b5b12}
 .daily .line>span{min-width:0;line-height:1.45}
+.focus-events .line{grid-template-columns:104px minmax(0,1fr) auto}
+.focus-events .line time{width:88px;min-width:88px;text-align:center}
+.sleep .line{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:9px;text-align:left;padding:8px 10px}
+.sleep .line time{display:inline-block;width:84px;padding:5px 8px;border-radius:11px;background:#fff0c9;color:#604831;text-align:center;font-weight:800;white-space:nowrap}
+.sleep .line>span{min-width:0;overflow-wrap:anywhere}
+.sleep .line time+span::before{content:"·";margin-right:8px;color:#c58a54;font-weight:800}
+@media(max-width:520px){.focus-events .line{grid-template-columns:94px minmax(0,1fr) auto;gap:8px}.focus-events .line time{width:86px;min-width:86px}.sleep .line{grid-template-columns:80px minmax(0,1fr);gap:7px}.sleep .line time{width:80px;padding-inline:5px}}
