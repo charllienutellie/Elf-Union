@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap');
 *{box-sizing:border-box}
 :root{--pine:#132f2a;--paper:#fffaef;--red:#ff7059;--sky:#b3ddff;--mint:#98dfbf;--sun:#ffdb68;--pink:#ffbfcc}
 body{margin:0;color:var(--pine);background:#f0e6db;font:16px/1.4 'Trebuchet MS',system-ui,sans-serif}
@@ -258,8 +259,8 @@ nav .add{min-width:44px;min-height:44px}
 .pet:has(img[src$="/yawning.png"]):not(:has(img[src*="otter/"])):after{content:"z Z";position:absolute;top:4%;right:6%;font-size:21px;font-weight:800;color:#35466a;transform:rotate(-14deg);text-shadow:0 1px 3px white}
 @media(max-width:799px){.banner+.wrap:has([data-do="tab:Christmas"].sel) .tiles .pet{max-width:clamp(94px,13dvh,126px)}}
 /* Keep the week readable on narrow screens and let long event names wrap. */
-body,button,input,textarea{font-family:"Aptos","Segoe UI Variable","Segoe UI",system-ui,sans-serif}
-.logo,h1,h2,.number,.stamp{font-family:"Aptos Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+body,button,input,textarea{font-family:"Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+.logo,h1,h2,.number,.stamp{font-family:"Fredoka","Trebuchet MS","Segoe UI",system-ui,sans-serif}
 h1{font-size:clamp(34px,7vw,48px);line-height:1.08;letter-spacing:-.03em}
 .focus,.schedule{width:min(100% - 32px,760px);margin:14px auto}
 .focus{padding:clamp(18px,4vw,28px);border:1px solid #52663a20;border-radius:24px;box-shadow:0 10px 30px #34402012}
@@ -285,3 +286,17 @@ h1{font-size:clamp(34px,7vw,48px);line-height:1.08;letter-spacing:-.03em}
 .schedule{gap:8px;padding-bottom:24px}
 .weekday{padding:11px 13px}
 main{padding-bottom:136px}
+body{background:linear-gradient(135deg,#dceaff,#f2e6ff 48%,#ffe9df)}
+main{background:radial-gradient(circle at 92% 5%,#ffe08b30 0 74px,transparent 75px),linear-gradient(160deg,#fffaf6,#f9e8e2 54%,#fff0d9)}
+.wrap:has(>.days)>h1{font-weight:600;text-shadow:0 2px 0 #fff1d7}
+.wrap:has(>.days)>h1::after{content:" ✨";font-family:"Nunito","Segoe UI",sans-serif;font-size:.55em;vertical-align:top;letter-spacing:0}
+.days .sel{background:linear-gradient(145deg,#579160,#286744);box-shadow:0 7px 16px #285f4730}
+.focus{position:relative;background:linear-gradient(145deg,#eaf2d8,#dcebd0 70%,#e7f2dc);border-color:#b9d6a6}
+.focus-events .line time{padding:5px 9px;border-radius:12px;background:#fff2ca;color:#36513a}
+.sleep-tag,.weekday-sleep{background:linear-gradient(135deg,#fff5ce,#ffe7b6);box-shadow:0 2px 6px #87632812}
+.weekday{border-color:#ffffffb8}
+.weekday:nth-child(4n+1){background:linear-gradient(135deg,#fffaf4,#eaf2dc)}
+.weekday:nth-child(4n+2){background:linear-gradient(135deg,#fffaf4,#ffe9d5)}
+.weekday:nth-child(4n+3){background:linear-gradient(135deg,#fffaf4,#eee7ff)}
+.weekday:nth-child(4n){background:linear-gradient(135deg,#fffaf4,#e4f1ff)}
+.source-tag{background:#d9f2df}
