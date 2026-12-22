@@ -20,6 +20,14 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> TestClient:
     return TestClient(app)
 
 
+def test_seed_week_sleep(client: TestClient) -> None:
+    """Afternoon finishes must not create implausibly long nights in the week view."""
+    client.post("/api/demo/reset")
+    days = client.get("/api/week").json()["days"]
+    assert len(days) == 7
+    assert max(day["sleep_minutes"] for day in days) <= 12 * 60
+
+
 def test_demo(client: TestClient) -> None:
     """Follow steps one through four, rejecting stale and invented choices."""
     profile = client.post("/api/demo/reset").json()["profile"]
