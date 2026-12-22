@@ -44,3 +44,12 @@ def test_empty_question_gets_template():
     """An ask action always has a usable short question."""
     result = validate_decision(decision("ask", question=""), night("fine"), [])
     assert result.question == "What day and time is it?"
+
+
+def test_no_private_durations_or_orphaned_counter_text() -> None:
+    """Reject compact and worded durations and replace stale draft times."""
+    for value in ("4h45m", "4 hours 45 minutes", "7h", "285 minutes"):
+        result = validate_decision(decision("decline", reply_text=f"I need {value} of sleep."), night(), [])
+        assert value not in result.reply_text
+    fake = decision("decline_counter", slot_id="S9", reply_text="Sunday at 9?")
+    assert "Sunday" not in validate_decision(fake, night(), []).reply_text
