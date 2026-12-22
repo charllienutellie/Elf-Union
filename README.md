@@ -54,3 +54,13 @@ For the offline demo set `ELF_FIXTURES=1` and `ELF_DEMO_NOW=2027-01-14T16:00:00+
 Use a disposable demo database. `POST /api/demo/reset` replaces the demo user's events, settings, calendar connection and rewards. Follow [the API contract](docs/API-CONTRACT.md) to check supper, accept the recommended slot and buy the reindeer during its real December 2026 sale. Run a single worker. Pending decisions and fixes expire on restart or when replaced.
 
 Calendar import accepts pasted ICS, the demo feed or a private HTTPS Google Calendar iCal link. Only the connection status is returned. The app never writes to Google Calendar. Keep this single-user demo on localhost.
+
+## Telegram shortcut
+
+Set `TELEGRAM_BOT_TOKEN` in your local environment, then run the Workshop and Telegram bot together:
+
+```sh
+python run_all.py
+```
+
+Without a Telegram token, `run_all.py` starts only the Workshop web server. In Telegram, use `/start` for the welcome and commands, `/add <invite>` or send a message to check a plan, `/today` for tomorrow's sleep check, and `/coins` for your rewards. The bot uses the same demo account and database as the Workshop.
