@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!pytest.ini
+!elf_union/
+!tests/
+!data/
+**/__pycache__/
+**/*.db*
+**/.env*

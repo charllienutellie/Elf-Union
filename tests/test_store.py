@@ -23,5 +23,5 @@ def test_schema_has_no_raw_text_column(db_path):
     with sqlite3.connect(db_path) as connection:
         tables = [row[0] for row in connection.execute("SELECT name FROM sqlite_master WHERE type='table'")]
         columns = {table: [row[1] for row in connection.execute(f"PRAGMA table_info({table})")] for table in tables}
-    assert set(columns) == {"users", "commitments"}
+    assert set(columns) == {"users", "commitments", "profile", "awards", "calendar"}
     assert not any("text" in column.lower() or "message" in column.lower() for values in columns.values() for column in values)

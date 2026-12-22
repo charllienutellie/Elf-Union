@@ -98,3 +98,11 @@ def test_no_slots_and_format_validation(seed_commitments, settings, demo_now):
         night_of(datetime(2027, 1, 14, 20))
     with pytest.raises(ValueError, match="timezone-aware"):
         find_slots(60, "home", datetime(2027, 1, 14, 12, tzinfo=TZ), [], settings, datetime(2027, 1, 14, 16))
+
+
+def test_multiday_block(settings: UserSettings, demo_now: datetime) -> None:
+    """An imported all-day absence blocks every covered date, end exclusive."""
+    start = demo_now.replace(hour=0)
+    away = Commitment("away", "holiday", start, start + timedelta(days=3), "home", all_day=True)
+    slots = find_slots(60, "home", demo_now, [away], settings, demo_now)
+    assert slots and all(s.start >= away.end for s in slots)
