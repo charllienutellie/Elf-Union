@@ -76,17 +76,56 @@ function shop(){
 const slot=i=>i.slot==='companion'?'pet':i.slot
 function preview(){const i=get(pick);if(!i)return '<h1>Item unavailable</h1>';const gear={...user,[slot(i)]:i.id};const state=i.state;const action=state==='claimable'?'claim':state==='buyable'?'buy':'wear';return btn('Shop','&larr; Shop','')+hero(gear)+`<h1>${esc(i.name)}</h1><p>${esc(i.description||'')}</p>`+(state==='owned'||state==='equipped'?btn('wear:'+i.id,'Equip'):btn(action+':'+i.id,state==='need_coins'?`Need ${i.coins_needed} more coins`:state==='locked_level'?`Reach level ${i.min_level}`:state==='coming_soon'?'Coming soon':`Buy for ${i.price} coins`,'primary',state==='need_coins'||state==='locked_level'||state==='coming_soon'?'disabled':''))}
 function wardrobe(){return '<div class="row"><h1>Dress up</h1>'+btn('Shop','Shop &rarr;','')+'</div>'+hero()+'<div class="tabs">'+['red','navy','green'].map(c=>btn('scarf:'+c,c+' scarf',user.color===c&&user.neck==='starter-scarf'?'sel':'')).join('')+'</div>'+grid(items.filter(i=>owned(i)&&i.slot!=='companion'),i=>tile(i,'wear:'+i.id,user.equipped?.[i.slot]===i.id?'Current':'Wear'))}
-function week(){const selected=weekData[day]||weekData[0];return `<h1>My week</h1>${strip()}<div class="focus"><h2>${esc(selected?.label||'')} ${esc(selected?.date||'')}</h2><small>${esc(selected?.sleep_label||'')}</small>${agenda(day)}</div><div class="schedule">${weekData.map((d,i)=>`<button class="weekday" data-do="day:${i}"><b>${esc(d.label)} ${new Date(d.date+'T12:00:00').getDate()}</b><span>${d.events.length?d.events.map(e=>esc(e.title||e.category)+(e.source==='telegram'?' &middot; via Telegram':'')).join(' / '):'Free'} &middot; ${esc(d.sleep_label)}</span></button>`).join('')}</div>`}
-const sample='supper after cca thurs 1030 prata w jh'
-function invite(){return '<div class="post"><span>&#x2726;</span>'+pet(user.pet,user)+'<b>?</b></div><h1>Got plans?</h1><p>Tell Pip what&#8217;s happening and check its effect on your sleep.</p><label>Group chat invite<textarea rows="4" id="message">'+esc(sample)+'</textarea></label>'+btn('check','Check this invite')}
+function week(){const selected=weekData[day]||weekData[0];return `<h1>My week</h1>${btn('Calendar','Import calendar','secondary import-link')}${strip()}<div class="focus"><h2>${esc(selected?.label||'')} ${esc(selected?.date||'')}</h2><small>${esc(selected?.sleep_label||'')}</small>${agenda(day)}</div><div class="schedule">${weekData.map((d,i)=>`<button class="weekday" data-do="day:${i}"><b>${esc(d.label)} ${new Date(d.date+'T12:00:00').getDate()}</b><span>${d.events.length?d.events.map(e=>esc(e.title||e.category)+(e.source==='telegram'?' &middot; via Telegram':'')).join(' / '):'Free'} &middot; ${esc(d.sleep_label)}</span></button>`).join('')}</div>`}
+function calendarPage(){
+ return `<h1>Import calendar</h1>
+ <p>Bring your Google Calendar into My week.</p>
+ <section class="calendar-box">
+ <b>Next 14 days &middot; Singapore time</b>
+ <p>Export your calendar on a computer and unzip the download. Choose one calendar file below.</p>
+ <label for="ics">Calendar file (.ics)</label>
+ <input id="ics" type="file" accept=".ics,text/calendar">
+ <div id="feedback" role="status"></div>
+ ${btn('upload','Import calendar')}
+ </section>
+ <p>This is a one-time import. Duplicates are skipped. Changes and cancellations won’t remove older entries.</p>
+ ${btn('Week','Back to my week','secondary')}`
+}
+async function uploadCalendar(button){
+ const input=document.querySelector('#ics'), status=document.querySelector('#feedback')
+ const file=input.files[0]
+ if(!file || !file.name.toLowerCase().endsWith('.ics')){
+  status.textContent='Choose an .ics file. If you have a ZIP, unzip it first.'
+  return
+ }
+ button.disabled=input.disabled=true
+ status.textContent='Reading calendar…'
+ let saved=false
+ try{
+  const text=(await file.text()).trim()
+  if(!text.toUpperCase().startsWith('BEGIN:VCALENDAR'))throw new Error('Choose a valid iCalendar export.')
+  const result=await elfApi.post('calendar/import',{ics_text:text})
+  saved=true
+  dailyData=null
+  await Promise.all([refreshWeek(),refreshProfile()])
+  if(input.isConnected){day=0;show('Week')}
+  toast(result.imported+' added · '+result.skipped_duplicates+' duplicates skipped · Next 14 days')
+  refreshDaily().then(()=>{if(screen==='Home')show('Home')}).catch(reportError)
+ }catch(error){
+  const message=saved?'Import saved. Refresh to reload your week.':error.message
+  if(input.isConnected)status.textContent=message
+  else toast(message)
+ }finally{button.disabled=input.disabled=false}
+}
+function invite(){return '<div class="post"><span>&#x2726;</span>'+pet(user.pet,user)+'<b>?</b></div><h1>Got plans?</h1><p>Tell Pip what&#8217;s happening and check its effect on your sleep.</p><label>Group chat invite<textarea rows="4" id="message" placeholder="e.g. Dinner with friends on Friday at 7 pm"></textarea></label>'+btn('check','Check this invite')}
 function localInput(iso){if(!iso)return '';const d=new Date(iso);const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`}
 function sgIso(value){if(!value)return null;return `${value}:00+08:00`}
 function confirmPage(){if(!currentInvite)return '';return '<h1>Did Pip get that right?</h1><div class="focus"><h2>'+esc(currentInvite.summary_for_confirm||currentInvite.title)+'</h2></div>'+(fixMode?'<label>Title<input id="edit-title" value="'+esc(currentInvite.title||currentInvite.category)+'"></label><label>Date and start<input id="edit-start" type="datetime-local" value="'+localInput(currentInvite.start)+'"></label><label>End<input id="edit-end" type="datetime-local" value="'+localInput(currentInvite.end)+'"></label><label>Place<input id="edit-place" value="'+esc(currentInvite.location_label||'')+'"></label>'+btn('looks','Check my sleep')+btn('fix','Cancel edits','secondary'):btn('looks','Looks right &mdash; check my sleep')+btn('fix','Fix details','secondary'))}
 function verdict(){if(!currentCheck)return '';const strike=['strike','already_short'].includes(currentCheck.state);const mood=currentCheck.mood||'cosy';const before=currentCheck.sleep_before_label||'';const after=currentCheck.sleep_after_label||'';const slots=(currentCheck.slots||[]).map(s=>btn('accept:'+s.id,esc(s.label)+' &middot; +'+esc(s.reward_coins)+' coins')).join('');return `<div class="facing ${strike?'strike':''}">${strike?'<span class="stamp">UNION ON STRIKE</span>':''}${pet(user.pet,user,mood)}<h2>${esc(before)} &rarr; ${esc(after)}</h2></div><h1>${strike?'Pip found a safer time.':'Sleep protected!'}</h1><p><b>${user.pet==='reindeer'?'Rudy':'Pip'} says:</b> ${esc((currentCheck.companion_line||'').replace(/^\s*Pip says:?\s*/i,''))}</p>${slots}${currentCheck.draft_reply?'<label>Reply draft<textarea id="reply" rows="3">'+esc(currentCheck.draft_reply)+'</textarea></label>'+btn('copy','Copy reply','secondary'):''}${btn('accept:original',strike?'Keep original anyway':'Accept original time','secondary')}`}
 function askPage(){return '<div class="post"><span>&#x2726;</span>'+pet(user.pet,user)+'</div><h1>Quick question</h1><p>'+esc(currentCheck?.question||'What detail should Pip know?')+'</p>'}
 function result(){if(!accepted)return '';const reward=accepted.reward||{};const event=accepted.event||{};const date=event.start?new Date(event.start):null;const slot=currentCheck?.slots?.find(s=>s.id===acceptedChoice);const label=slot?.label||(date?`${new Intl.DateTimeFormat('en-SG',{weekday:'short'}).format(date)} ${new Intl.DateTimeFormat('en-SG',{hour:'numeric',minute:'2-digit'}).format(date)}`:'Added to your week');return `<div class="facing ${reward.level_up?'confetti':''}">${pet(user.pet,user,user.mood)}<h2>${reward.level_up?'Level up! Level '+reward.new_level:'Sleep protected!'}</h2></div><h1>${esc(label)}</h1><p>+${esc(reward.coins_awarded||0)} coins &middot; ${esc(user.coins)} total</p>${reward.badge?'<p>&#x1f3c5; '+esc(reward.badge)+'</p>':''}${accepted.gcal_link?`<a class="primary" href="${esc(accepted.gcal_link)}" target="_blank" rel="noopener">Add to Google Calendar</a>`:''}${currentCheck?.draft_reply?'<label>Reply draft<textarea id="reply" rows="3">'+esc(currentCheck.draft_reply)+'</textarea></label>'+btn('copy','Copy reply','secondary'):''}${btn('Week','View my week','secondary')}`}
-function profilePage(){const friends=pets().filter(owned);return '<h1>My collection</h1><p>Level '+esc(user.level)+' &middot; '+esc(user.xp)+' XP &middot; '+friends.length+' / '+pets().length+' friends</p>'+btn('Wardrobe','Dress up '+esc(user.pet==='reindeer'?'Rudy':'Pip'),'primary red')+grid(friends,i=>tile(i,'choose:'+i.id,user.pet===i.id?'On duty':'Choose'))+btn('Reset','Reset demo','secondary')}
-const pages={Home:home,Shop:shop,Choose:selection,Preview:preview,Wardrobe:wardrobe,Me:profilePage,Add:invite,Confirm:confirmPage,Strike:verdict,Ask:askPage,Result:result,Week:week,Welcome:()=>'<div class="intro"><h1>elf union</h1><p>Your little sleep committee.</p>'+pet(user?.pet||'otter',{hat:'santa-hat',neck:'starter-scarf'})+btn('Choose','Choose your companion ?')+'<small>Christmas edition ? Demo</small></div>',Reset:()=>'<h1>Start over?</h1><p>This resets the live demo profile and week.</p>'+btn('restart','Reset demo')+btn('Me','Cancel','secondary')}
+function profilePage(){const friends=pets().filter(owned);return '<h1>My collection</h1><p>Level '+esc(user.level)+' &middot; '+esc(user.xp)+' XP &middot; '+friends.length+' / '+pets().length+' friends</p>'+btn('Wardrobe','Dress up '+esc(user.pet==='reindeer'?'Rudy':'Pip'),'primary red')+grid(friends,i=>tile(i,'choose:'+i.id,user.pet===i.id?'On duty':'Choose'))+btn('Calendar','Import calendar','secondary')+btn('Reset','Reset demo','secondary')}
+const pages={Calendar:calendarPage,Home:home,Shop:shop,Choose:selection,Preview:preview,Wardrobe:wardrobe,Me:profilePage,Add:invite,Confirm:confirmPage,Strike:verdict,Ask:askPage,Result:result,Week:week,Welcome:()=>'<div class="intro"><h1>elf union</h1><p>Your little sleep committee.</p>'+pet(user?.pet||'otter',{hat:'santa-hat',neck:'starter-scarf'})+btn('Choose','Choose your companion ?')+'<small>Christmas edition ? Demo</small></div>',Reset:()=>'<h1>Start over?</h1><p>This resets the live demo profile and week.</p>'+btn('restart','Reset demo')+btn('Me','Cancel','secondary')}
 function show(next=screen){
  screen=next
  if(weekTimer){clearInterval(weekTimer);weekTimer=null}
@@ -136,6 +175,7 @@ root.onclick=async e=>{
  const button=e.target.closest('[data-do]');if(!button)return
  const [action,...parts]=button.dataset.do.split(':');const id=parts.join(':');const item=get(id)
  try{
+  if(action==='upload'){await uploadCalendar(button);return}
   if(action==='Home'){show('Home');return}
   if(action==='Week'){day=0;await refreshWeek();show('Week');return}
   if(action==='Add'){currentInvite=null;currentCheck=null;fixMode=false;show('Add');return}
