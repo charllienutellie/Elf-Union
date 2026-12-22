@@ -21,6 +21,7 @@ Me:'M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21Q4 14 12 14Q20 14 20 21Z',
 Add:'M12 4V20M4 12H20',Wear:'M8 3Q12 9 16 3L22 7 19 12 17 11V21H7V11L5 12 2 7Z',
 Moon:'M19 16A9 9 0 0 1 8 4A9 9 0 1 0 19 16Z'}
 const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`
+function dailyMark(mark){const marks={ok:['mark-ok','Looks good','M6 14l4.5 4.5L22 7'],bad:['mark-bad','Needs attention','M7 7l14 14M21 7L7 21'],warn:['mark-warn','Heads up','M14 4L25 23H3L14 4ZM14 10v5M14 19v.2']};const [kind,label,path]=marks[mark]||marks.warn;return `<span class="daily-mark ${kind}" role="img" aria-label="${label}"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="${path}"/></svg></span>`}
 const coin='<span class="coin" aria-label="coins">★</span>'
 const btn=(action,label,cls='primary',attr='')=>`<button data-do="${action}" class="${cls}" ${attr}>${label}</button>`
 const img=src=>src?`<img alt="" src="${esc(src.startsWith('/')?src:'/static/'+src)}">`:'<span class="pet-empty">&#x2728;</span>'
@@ -60,7 +61,7 @@ function home(){
  const today=weekData[0], check=dailyData
  return strip()+'<div class="home">'+hero()+'<div class="sleep"><div class="row"><div><small>'+icon('Moon')+' Tonight&#8217;s sleep</small><div class="number">'+esc(today?.sleep_label||'&mdash;')+'</div></div><small>Goal &middot; sleep floor</small></div><progress max="1" value="'+Number(today?.fuel||0)+'"></progress>'+agenda(0)+btn('Add','Check an invite &nbsp;&rarr;','primary red')+'</div></div>'+dailyCard(check)
 }
-function dailyCard(data){if(!data)return '';const mark={ok:'&#x2705;',bad:'&#x274c;',warn:'&#x26a0;&#xfe0f;'};return `<section class="wrap daily"><h2>Tomorrow&#8217;s check &middot; ${esc(data.day_label)}</h2><b>${esc(data.score)} &middot; ${esc(data.label)}</b>${data.lines.map(line=>`<div class="line">${mark[line.mark]||'&#x26a0;&#xfe0f;'} ${esc(line.text)}</div>`).join('')}<p><b>${esc(nameOf(user.pet))}&#8217;s tip:</b> ${esc(data.tip)}</p></section>`}
+function dailyCard(data){if(!data)return '';return `<section class="wrap daily"><h2>Tomorrow&#8217;s check &middot; ${esc(data.day_label)}</h2><b>${esc(data.score)} &middot; ${esc(data.label)}</b>${data.lines.map(line=>`<div class="line">${dailyMark(line.mark)}<span>${esc(line.text)}</span></div>`).join('')}<p><b>${esc(nameOf(user.pet))}&#8217;s tip:</b> ${esc(data.tip)}</p></section>`}
 function tile(i,action,sub){
  const art=i.slot==='background'?img(i.art?.still):i.slot==='companion'?pet(i.id):pet(user.pet,{[i.slot]:i.id,color:user.color})
  return btn(action,art+esc(nameOf(i.id))+'<small>'+sub+'</small>','tile')

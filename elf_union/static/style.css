@@ -307,3 +307,10 @@ main{background:radial-gradient(circle at 92% 5%,#ffe08b30 0 74px,transparent 75
 .weekday .event-chip:nth-child(4n){background:#ffdeda}
 .weekday .event-chip.free-chip{background:#d9f2df;color:#315a42}
 .weekday .event-chip .source-tag{font:700 10px/1.2 "Nunito","Trebuchet MS",sans-serif}
+.daily .line{display:flex;align-items:center;gap:12px;padding:15px 4px}
+.daily-mark{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:11px;box-shadow:0 3px 7px #694b351c}
+.daily-mark svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mark-ok{background:linear-gradient(145deg,#bcefcf,#78d6a1);color:#236b4a}
+.mark-bad{background:linear-gradient(145deg,#ffd5d6,#ff9d9d);color:#a83f50}
+.mark-warn{background:linear-gradient(145deg,#ffe8ad,#ffc966);color:#8b5b12}
+.daily .line>span{min-width:0;line-height:1.45}
