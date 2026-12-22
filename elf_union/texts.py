@@ -1,11 +1,167 @@
 """Central home for user-facing confirmations, decisions, and safe fallbacks."""
 
+from datetime import datetime, timedelta
+from html import escape
+import re
+
 from .models import Slot
 
 
 def confirm_card(invite) -> str:
-    """Format the extracted invite summary for a confirmation screen."""
-    return f"Here's what I got:\n{invite.summary_for_confirm}"
+    """Format a Telegram confirmation card from structured invite values."""
+    title = escape((invite.category or "event").strip().title())
+    start = invite.start
+    if start is None:
+        schedule = "Date and time needed"
+    else:
+        end = invite.end or (start + timedelta(minutes=invite.duration_minutes_guess or 120))
+        schedule = f"{start:%a %d %b}, {_clock(start)}–{_clock(end)}"
+    place = f"\n📍 {escape(invite.location_label)}" if invite.location_label else ""
+    return f"📝 <b>Here's what I got</b>\n{category_emoji(invite.category)} {title} · <b>{escape(schedule)}</b>{place}"
+
+
+def _clock(value: datetime) -> str:
+    """Format an aware event time in the app's compact 12-hour style."""
+    hour = value.hour % 12 or 12
+    minute = f":{value.minute:02d}" if value.minute else ""
+    return f"{hour}{minute}{'am' if value.hour < 12 else 'pm'}"
+
+
+def category_emoji(category: str) -> str:
+    """Return the requested visual marker for an event category."""
+    value = category.strip().lower()
+    if value in {"supper", "dinner", "meal"}:
+        return "🍜"
+    if value == "lunch":
+        return "🍱"
+    if value in {"breakfast", "brunch"}:
+        return "🥞"
+    if value == "party":
+        return "🎉"
+    if value == "movie":
+        return "🎬"
+    if value in {"study", "essay"}:
+        return "📚"
+    if value == "project":
+        return "🧩"
+    if value == "meeting":
+        return "👥"
+    if value in {"work", "shift"}:
+        return "💼"
+    if value in {"cca", "training"}:
+        return "🏸"
+    if value in {"lecture", "tutorial", "class"}:
+        return "🎓"
+    if value == "family":
+        return "❤️"
+    return "📅"
+
+
+def start_message() -> str:
+    """Return the short Telegram welcome and command guide."""
+    return ("🎄 <b>Welcome to Elf Union!</b>\n"
+            "I'm Pip, your companion. Before you say yes to a plan, I check what it does to your sleep.\n\n"
+            "➕ /add <i>supper fri 7pm prata</i> to check a plan\n"
+            "🗓️ /today for tomorrow's Naughty or Nice check\n"
+            "🪙 /coins for your coins and level")
+
+
+def help_message() -> str:
+    """Return the compact shortcut command guide."""
+    return "➕ /add <i>&lt;invite&gt;</i> checks a plan. 🗓️ /today checks tomorrow. 🪙 /coins shows your profile."
+
+
+def add_hint() -> str:
+    """Prompt the user to send an invite after an empty /add command."""
+    return "📝 Send the invite or type its details in one line."
+
+
+def fix_hint() -> str:
+    """Prompt the user for corrected invite details."""
+    return "✏️ Type the corrected invite details in one line."
+
+
+def time_hint() -> str:
+    """Ask the user to supply an exact date and start time."""
+    return "🕒 Please send the exact date and start time so Pip can check it safely."
+
+
+def added_message(night_name: str, sleep: str, total: int, earned: int = 5) -> str:
+    """Format the final accepted event message using engine sleep and game totals."""
+    return (f"✅ <b>Added to your week!</b>\n😴 {escape(night_name)} night stays at <b>{escape(sleep)}</b>\n"
+            f"🪙 +{earned} coins · <b>{total}</b> total")
+
+
+def strike_message(night_name: str, before: str, after: str, floor: str, label: str) -> str:
+    """Format a sleep strike card with engine-provided values and slot label."""
+    return (f"🚨 <b>Sleep strike!</b>\n🌙 {escape(night_name)} night: {escape(before)} → <b>{escape(after)}</b> "
+            f"(floor {escape(floor)})\n🐧 <i>Pip says:</i> {escape(label)} keeps you rested.")
+
+
+def slot_button(label: str) -> str:
+    """Format the safe counter-offer button label."""
+    return f"🗓️ Use {escape(label)} · +10 🪙"
+
+
+def moved_message(label: str, night_name: str, sleep: str, total: int, level_up: int | None = None,
+                  badge: str | None = None) -> str:
+    """Format the result after accepting an engine-approved time."""
+    message = (f"🎉 <b>Moved to {escape(label)}!</b>\n😴 {escape(night_name)} night: <b>{escape(sleep)}</b>\n"
+               f"🪙 +10 coins · <b>{total}</b> total")
+    if level_up is not None:
+        message += f"\n⭐ <b>Level {level_up} unlocked!</b>"
+    if badge:
+        message += f"\n🏅 <b>{escape(badge.replace('-', ' ').title())}</b>"
+    return message
+
+
+def kept_message() -> str:
+    """Return the final confirmation for keeping an over-capacity event."""
+    return "👍 <b>Added anyway.</b> I'll keep an eye on your sleep this week."
+
+
+def fix_applied_message(earned: int, total: int) -> str:
+    """Confirm a daily fix using the reward and profile total from game logic."""
+    return f"✅ <b>Fix applied!</b>\n🪙 +{earned} coins · <b>{total}</b> total"
+
+
+def draft_message(draft: str) -> str:
+    """Format a copyable reply draft, escaping all AI-provided content."""
+    return f"✉️ <b>Copy and send this:</b>\n<blockquote>{escape(draft)}</blockquote>\n<i>Tap and hold to copy.</i>"
+
+
+def question_message(question: str) -> str:
+    """Format one escaped clarification question from the AI or fallback."""
+    return f"🤔 <b>Quick question</b>\n{escape(question)}"
+
+
+def today_message(report: dict) -> str:
+    """Format tomorrow's score, validated breakdown, and escaped Pip tip."""
+    label = str(report["label"])
+    mood = {"Nice": "🟢", "Borderline": "🟡", "Naughty": "🔴"}.get(label, "⚪")
+    marks = {"ok": "✅", "bad": "❌", "warn": "⚠️"}
+    lines = [f"🎄 <b>Tomorrow's check · {escape(str(report['day_label']))}</b>",
+             f"{mood} <b>{report['score']} · {escape(label)}</b>", ""]
+    lines.extend(f"{marks.get(line['mark'], '⚠️')} {escape(str(line['text']))}" for line in report["lines"])
+    tip = str(report["tip"]).strip().strip("'\"“”‘’")
+    tip = re.sub(r'["“”](\d{1,2}(?::\d{2})?\s*(?:am|pm))["“”]', r"\1", tip, flags=re.IGNORECASE)
+    lines.extend(["", f"💡 <b>Pip's tip:</b> {escape(tip)}"])
+    return "\n".join(lines)
+
+
+def coins_message(coins: int, level: int, xp_into: int, xp_for_next: str, streak: int,
+                  goal_name: str | None = None, goal_more: int = 0) -> str:
+    """Format the user's balance, progress, streak, and optional shop goal."""
+    message = (f"🪙 <b>{coins} coins</b> · ⭐ Level {level} ({xp_into}/{xp_for_next} XP)\n"
+               f"🔥 {streak}-night streak")
+    if goal_name:
+        message += f"\n🎁 Next goal: {escape(goal_name)} · {goal_more} more coins"
+    return message
+
+
+def error_card() -> str:
+    """Return the friendly HTML error message used by Telegram handlers."""
+    return "😅 <b>Oops, something went wrong.</b> Please try again in a moment."
 
 
 def grievance_line() -> str:
